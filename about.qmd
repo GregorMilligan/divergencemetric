@@ -1,0 +1,7 @@
+---
+title: "About"
+---
+
+Divergence Metric is written by [Gregor Milligan](https://www.gregormilligan.com), Lecturer in Artificial Intelligence at Sheffield Hallam University. It supports teaching and research on information theory, divergences and optimal transport in machine learning.
+
+Corrections and suggestions are welcome as [GitHub issues](https://github.com/GregorMilligan/divergencemetric/issues).

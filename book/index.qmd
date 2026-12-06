@@ -1,0 +1,26 @@
+---
+title: "The Book"
+subtitle: "Divergences and optimal transport for machine learning"
+---
+
+::: {.eyebrow}
+Draft outline
+:::
+
+The book is in two parts. Part I builds the information-theoretic view of comparing distributions. Part II builds the geometric view through optimal transport, following the structure of Figalli & Glaudo, *An Invitation to Optimal Transport, Wasserstein Distances, and Gradient Flows* [@figalli2021invitation]. Each chapter pairs with a lab and a short lecture.
+
+## Part I · Information
+
+1. **What is a divergence?** Comparing distributions, and what a "distance" should and should not do. → [Chapter 1](01-what-is-a-divergence.qmd)
+2. **Entropy and information.** Shannon entropy, cross-entropy, mutual information [@shannon1948mathematical].
+3. **Kullback–Leibler divergence.** Definition, asymmetry, forward vs. reverse KL, and maximum likelihood [@kullback1951information].
+4. **The f-divergence family.** Jensen–Shannon, total variation, Hellinger, χ² [@csiszar1967information].
+5. **Divergences in learning.** Variational inference, GANs and f-GANs, distillation.
+
+## Part II · Transport
+
+6. **Monge and Kantorovich.** Moving mass at minimum cost.
+7. **Wasserstein distances.** Geometry on the space of distributions, and why it helps when supports don't overlap.
+8. **Computational optimal transport.** Entropic regularisation and Sinkhorn [@cuturi2013sinkhorn].
+9. **Gradient flows.** The JKO scheme and diffusion as a flow in Wasserstein space [@jordan1998variational].
+10. **Transport in learning.** Wasserstein GANs [@arjovsky2017wasserstein], flow matching and diffusion models.

@@ -1,0 +1,10 @@
+---
+title: "Labs"
+subtitle: "Runnable Python notebooks, one per chapter"
+---
+
+Each lab is a Jupyter notebook. You can read it here, open it in Google Colab, or download it to run locally. Selected labs will also run directly in the browser.
+
+| Lab | Topic | Open |
+|-----|-------|------|
+| 1 | [Estimating KL divergence](01-kl-divergence.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GregorMilligan/divergencemetric/blob/main/labs/01-kl-divergence.ipynb) |

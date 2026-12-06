@@ -1,0 +1,12 @@
+{
+  "hash": "0b7bef92edb6d0fc7f593306eb49c8a0",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: \"1 · What is a divergence?\"\nsubtitle: \"Comparing probability distributions\"\n---\n\n::: {.callout-note appearance=\"simple\"}\n**Placeholder chapter.** This page has the structure and one working figure. The text will be written in step 3.\n:::\n\n## Why compare distributions?\n\nMost of machine learning involves comparing a model distribution $q$ with a data distribution $p$. A *divergence* $D(p \\,\\|\\, q)$ measures how different they are, with\n\n$$\nD(p \\,\\|\\, q) \\ge 0, \\qquad D(p \\,\\|\\, q) = 0 \\iff p = q .\n$$\n\nUnlike a metric, a divergence need not be symmetric or satisfy the triangle inequality.\n\n## A first picture\n\n::: {#cell-fig-two-gaussians .cell execution_count=1}\n\n::: {.cell-output .cell-output-display}\n![Two Gaussians and the pointwise integrand of KL(p ‖ q).](01-what-is-a-divergence_files/figure-html/fig-two-gaussians-output-1.png){#fig-two-gaussians width=838 height=414}\n:::\n:::\n\n\n## What's coming in this chapter\n\n- Distances versus divergences\n- A tour of KL, Jensen–Shannon, total variation and Wasserstein on the same pair of distributions\n- Which one to use, and when\n\n",
+    "supporting": [
+      "01-what-is-a-divergence_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

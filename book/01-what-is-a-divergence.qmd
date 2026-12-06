@@ -1,0 +1,47 @@
+---
+title: "1 · What is a divergence?"
+subtitle: "Comparing probability distributions"
+---
+
+::: {.callout-note appearance="simple"}
+**Placeholder chapter.** This page has the structure and one working figure. The text will be written in step 3.
+:::
+
+## Why compare distributions?
+
+Most of machine learning involves comparing a model distribution $q$ with a data distribution $p$. A *divergence* $D(p \,\|\, q)$ measures how different they are, with
+
+$$
+D(p \,\|\, q) \ge 0, \qquad D(p \,\|\, q) = 0 \iff p = q .
+$$
+
+Unlike a metric, a divergence need not be symmetric or satisfy the triangle inequality.
+
+## A first picture
+
+```{python}
+#| label: fig-two-gaussians
+#| fig-cap: "Two Gaussians and the pointwise integrand of KL(p ‖ q)."
+#| echo: false
+import sys, numpy as np, matplotlib.pyplot as plt
+sys.path.insert(0, "..")
+from assets.palette import use_style, BLUE, GOLD, MUTED
+use_style()
+
+x = np.linspace(-5, 7, 600)
+def gauss(x, m, s): return np.exp(-0.5 * ((x - m) / s) ** 2) / (s * np.sqrt(2 * np.pi))
+p, q = gauss(x, 0, 1), gauss(x, 2, 1.4)
+
+fig, ax = plt.subplots(figsize=(8, 3.6))
+ax.plot(x, p, color=BLUE, label="$p$")
+ax.plot(x, q, color=GOLD, label="$q$")
+ax.fill_between(x, 0, np.clip(p * np.log(p / q), 0, None), color=BLUE, alpha=0.12, label=r"$p\log(p/q)$")
+ax.set_xlabel("$x$"); ax.set_ylabel("density"); ax.legend(loc="upper right")
+plt.show()
+```
+
+## What's coming in this chapter
+
+- Distances versus divergences
+- A tour of KL, Jensen–Shannon, total variation and Wasserstein on the same pair of distributions
+- Which one to use, and when

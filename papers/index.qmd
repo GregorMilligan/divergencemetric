@@ -1,0 +1,54 @@
+---
+title: "Papers"
+subtitle: "A curated hub for divergences and optimal transport in machine learning"
+---
+
+## Start here
+
+::: {.eyebrow}
+Five foundational papers
+:::
+
+These five papers give an overview of the field, from information theory to transport-based learning.
+
+::: {.paper}
+[1948 · Information theory]{.meta}
+
+**Shannon, *A Mathematical Theory of Communication*.** Introduces entropy and the information-theoretic foundations that every divergence in Part I builds on. [@shannon1948mathematical]
+:::
+
+::: {.paper}
+[1951 · Divergences]{.meta}
+
+**Kullback & Leibler, *On Information and Sufficiency*.** Defines what is now called the KL divergence, the most widely used divergence in machine learning. [@kullback1951information]
+:::
+
+::: {.paper}
+[1967 · Divergences]{.meta}
+
+**Csiszár, *Information-Type Measures of Difference of Probability Distributions*.** Introduces f-divergences, the family that includes KL, Jensen–Shannon, total variation and Hellinger. [@csiszar1967information]
+:::
+
+::: {.paper}
+[1998 · Optimal transport]{.meta}
+
+**Jordan, Kinderlehrer & Otto, *The Variational Formulation of the Fokker–Planck Equation*.** Shows that diffusion is a gradient flow of entropy in Wasserstein space (the JKO scheme). [@jordan1998variational]
+:::
+
+::: {.paper}
+[2017 · Machine learning]{.meta}
+
+**Arjovsky, Chintala & Bottou, *Wasserstein GAN*.** Brings optimal transport into deep learning and shows why it trains better than divergences when supports don't overlap. [@arjovsky2017wasserstein]
+:::
+
+## Textbooks
+
+- Figalli & Glaudo, *An Invitation to Optimal Transport, Wasserstein Distances, and Gradient Flows* [@figalli2021invitation]
+
+## Recent work
+
+::: {.callout-note appearance="simple"}
+Coming in step 4: recent papers tagged by metric, application and year.
+:::
+
+Also notable: Cuturi's Sinkhorn distances made optimal transport fast enough for everyday ML [@cuturi2013sinkhorn].

@@ -1,0 +1,55 @@
+---
+title: "Divergence Metric"
+pagetitle: "Divergence Metric · Information theory and optimal transport for machine learning"
+toc: false
+page-layout: full
+title-block-style: none
+---
+
+::: {.hero}
+::: {.eyebrow}
+A textbook · labs · lectures · papers
+:::
+
+# Measuring the distance between distributions
+
+::: {.lede}
+An open resource for students and researchers on [divergences and optimal transport]{.hl} in machine learning. It runs from entropy and KL divergence to Wasserstein distances and gradient flows, with runnable labs and animated lectures.
+:::
+:::
+
+::: {.cards}
+
+::: {.card-dm}
+::: {.eyebrow .muted}
+Book
+:::
+### [Read the chapters](book/index.qmd)
+Theory from first principles, with interactive figures.
+:::
+
+::: {.card-dm}
+::: {.eyebrow .muted}
+Labs
+:::
+### [Run the labs](labs/index.qmd)
+Python notebooks you can run in the browser or in Colab.
+:::
+
+::: {.card-dm}
+::: {.eyebrow .muted}
+Lectures
+:::
+### [Watch the lectures](lectures/index.qmd)
+Short animated lectures, one per chapter.
+:::
+
+::: {.card-dm}
+::: {.eyebrow .muted}
+Papers
+:::
+### [Explore the papers](papers/index.qmd)
+Five foundational papers to start with, and recent work by topic.
+:::
+
+:::

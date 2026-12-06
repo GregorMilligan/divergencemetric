@@ -1,0 +1,10 @@
+---
+title: "Lectures"
+subtitle: "Short animated lectures made with Manim"
+---
+
+Each chapter will have a short lecture, animated with [Manim](https://www.manim.community/) in the same palette as the book. The source for every scene is in the [`manim/`](https://github.com/GregorMilligan/divergencemetric/tree/main/manim) folder of the repository.
+
+::: {.callout-note appearance="simple"}
+The first lecture, *What is a divergence?*, is coming in step 3.
+:::
