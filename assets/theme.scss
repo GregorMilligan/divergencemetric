@@ -80,3 +80,6 @@ h2 { font-weight: 400; margin-top: 2.2rem; border-bottom: none; }
 
 .callout { border-radius: 3px; }
 .sidebar nav[role="doc-toc"] ul > li > a { font-size: 0.85rem; }
+
+// Keep figures inside the text column
+figure img, .quarto-figure img, .cell-output-display img { max-width: 100%; height: auto; }

@@ -35,8 +35,8 @@ p, q = gauss(x, 0, 1), gauss(x, 2, 1.4)
 fig, ax = plt.subplots(figsize=(8, 3.6))
 ax.plot(x, p, color=BLUE, label="$p$")
 ax.plot(x, q, color=GOLD, label="$q$")
-ax.fill_between(x, 0, np.clip(p * np.log(p / q), 0, None), color=BLUE, alpha=0.12, label=r"$p\log(p/q)$")
-ax.set_xlabel("$x$"); ax.set_ylabel("density"); ax.legend(loc="upper right")
+ax.fill_between(x, 0, np.clip(p * np.log(p / q), 0, None), color=BLUE, alpha=0.18, lw=0, label=r"$p\log(p/q)$")
+ax.set_xlabel("$x$"); ax.set_ylabel("density"); ax.legend(loc="upper left")
 plt.show()
 ```
 
