@@ -2,7 +2,7 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Divergence Metric",
+    "title": "Measuring the distance between distributions",
     "section": "",
     "text": "A textbook · labs · lectures · papers\n\n\nMeasuring the distance between distributions\n\nAn open resource for students and researchers on divergences and optimal transport in machine learning. It runs from entropy and KL divergence to Wasserstein distances and gradient flows, with runnable labs and animated lectures.\n\n\n\n\n\n\nBook\n\n\nRead the chapters\nTheory from first principles, with interactive figures.\n\n\n\n\nLabs\n\n\nRun the labs\nPython notebooks you can run in the browser or in Colab.\n\n\n\n\nLectures\n\n\nWatch the lectures\nShort animated lectures, one per chapter.\n\n\n\n\nPapers\n\n\nExplore the papers\nFive foundational papers to start with, and recent work by topic."
   },
