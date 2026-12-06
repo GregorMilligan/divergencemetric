@@ -1,0 +1,160 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Divergence Metric",
+    "section": "",
+    "text": "A textbook · labs · lectures · papers\n\n\nMeasuring the distance between distributions\n\nAn open resource for students and researchers on divergences and optimal transport in machine learning. It runs from entropy and KL divergence to Wasserstein distances and gradient flows, with runnable labs and animated lectures.\n\n\n\n\n\n\nBook\n\n\nRead the chapters\nTheory from first principles, with interactive figures.\n\n\n\n\nLabs\n\n\nRun the labs\nPython notebooks you can run in the browser or in Colab.\n\n\n\n\nLectures\n\n\nWatch the lectures\nShort animated lectures, one per chapter.\n\n\n\n\nPapers\n\n\nExplore the papers\nFive foundational papers to start with, and recent work by topic."
+  },
+  {
+    "objectID": "labs/index.html",
+    "href": "labs/index.html",
+    "title": "Labs",
+    "section": "",
+    "text": "Each lab is a Jupyter notebook. You can read it here, open it in Google Colab, or download it to run locally. Selected labs will also run directly in the browser.\n\n\n\nLab\nTopic\nOpen\n\n\n\n\n1\nEstimating KL divergence"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "Divergence Metric is written by Gregor Milligan, Lecturer in Artificial Intelligence at Sheffield Hallam University. It supports teaching and research on information theory, divergences and optimal transport in machine learning.\nCorrections and suggestions are welcome as GitHub issues."
+  },
+  {
+    "objectID": "book/index.html",
+    "href": "book/index.html",
+    "title": "The Book",
+    "section": "",
+    "text": "Draft outline\nThe book is in two parts. Part I builds the information-theoretic view of comparing distributions. Part II builds the geometric view through optimal transport, following the structure of Figalli & Glaudo, An Invitation to Optimal Transport, Wasserstein Distances, and Gradient Flows (Figalli and Glaudo 2021). Each chapter pairs with a lab and a short lecture.",
+    "crumbs": [
+      "Book",
+      "The Book"
+    ]
+  },
+  {
+    "objectID": "book/index.html#part-i-information",
+    "href": "book/index.html#part-i-information",
+    "title": "The Book",
+    "section": "Part I · Information",
+    "text": "Part I · Information\n\nWhat is a divergence? Comparing distributions, and what a “distance” should and should not do. → Chapter 1\nEntropy and information. Shannon entropy, cross-entropy, mutual information (Shannon 1948).\nKullback–Leibler divergence. Definition, asymmetry, forward vs. reverse KL, and maximum likelihood (Kullback and Leibler 1951).\nThe f-divergence family. Jensen–Shannon, total variation, Hellinger, χ² (Csiszár 1967).\nDivergences in learning. Variational inference, GANs and f-GANs, distillation.\n\n\nShannon, Claude E. 1948. “A Mathematical Theory of Communication.” Bell System Technical Journal 27 (3): 379–423.\n\nKullback, Solomon, and Richard A. Leibler. 1951. “On Information and Sufficiency.” The Annals of Mathematical Statistics 22 (1): 79–86.\n\nCsiszár, Imre. 1967. “Information-Type Measures of Difference of Probability Distributions and Indirect Observations.” Studia Scientiarum Mathematicarum Hungarica 2: 299–318.",
+    "crumbs": [
+      "Book",
+      "The Book"
+    ]
+  },
+  {
+    "objectID": "book/index.html#part-ii-transport",
+    "href": "book/index.html#part-ii-transport",
+    "title": "The Book",
+    "section": "Part II · Transport",
+    "text": "Part II · Transport\n\nMonge and Kantorovich. Moving mass at minimum cost.\nWasserstein distances. Geometry on the space of distributions, and why it helps when supports don’t overlap.\nComputational optimal transport. Entropic regularisation and Sinkhorn (Cuturi 2013).\nGradient flows. The JKO scheme and diffusion as a flow in Wasserstein space (Jordan et al. 1998).\nTransport in learning. Wasserstein GANs (Arjovsky et al. 2017), flow matching and diffusion models.\n\n\n\n\nCuturi, Marco. 2013. “Sinkhorn Distances: Lightspeed Computation of Optimal Transport.” Advances in Neural Information Processing Systems 26.\n\nJordan, Richard, David Kinderlehrer, and Felix Otto. 1998. “The Variational Formulation of the Fokker–Planck Equation.” SIAM Journal on Mathematical Analysis 29 (1): 1–17.\n\nArjovsky, Martin, Soumith Chintala, and Léon Bottou. 2017. “Wasserstein Generative Adversarial Networks.” Proceedings of the 34th International Conference on Machine Learning, PMLR, vol. 70: 214–23.",
+    "crumbs": [
+      "Book",
+      "The Book"
+    ]
+  },
+  {
+    "objectID": "lectures/index.html",
+    "href": "lectures/index.html",
+    "title": "Lectures",
+    "section": "",
+    "text": "Each chapter will have a short lecture, animated with Manim in the same palette as the book. The source for every scene is in the manim/ folder of the repository.\n\n\n\n\n\n\nThe first lecture, What is a divergence?, is coming in step 3."
+  },
+  {
+    "objectID": "book/01-what-is-a-divergence.html",
+    "href": "book/01-what-is-a-divergence.html",
+    "title": "1 · What is a divergence?",
+    "section": "",
+    "text": "Placeholder chapter. This page has the structure and one working figure. The text will be written in step 3.",
+    "crumbs": [
+      "Book",
+      "Part I · Information",
+      "1 · What is a divergence?"
+    ]
+  },
+  {
+    "objectID": "book/01-what-is-a-divergence.html#why-compare-distributions",
+    "href": "book/01-what-is-a-divergence.html#why-compare-distributions",
+    "title": "1 · What is a divergence?",
+    "section": "Why compare distributions?",
+    "text": "Why compare distributions?\nMost of machine learning involves comparing a model distribution q with a data distribution p. A divergence D(p \\,\\|\\, q) measures how different they are, with\n\nD(p \\,\\|\\, q) \\ge 0, \\qquad D(p \\,\\|\\, q) = 0 \\iff p = q .\n\nUnlike a metric, a divergence need not be symmetric or satisfy the triangle inequality.",
+    "crumbs": [
+      "Book",
+      "Part I · Information",
+      "1 · What is a divergence?"
+    ]
+  },
+  {
+    "objectID": "book/01-what-is-a-divergence.html#a-first-picture",
+    "href": "book/01-what-is-a-divergence.html#a-first-picture",
+    "title": "1 · What is a divergence?",
+    "section": "A first picture",
+    "text": "A first picture\n\n\n\n\n\n\n\n\nFigure 1: Two Gaussians and the pointwise integrand of KL(p ‖ q).",
+    "crumbs": [
+      "Book",
+      "Part I · Information",
+      "1 · What is a divergence?"
+    ]
+  },
+  {
+    "objectID": "book/01-what-is-a-divergence.html#whats-coming-in-this-chapter",
+    "href": "book/01-what-is-a-divergence.html#whats-coming-in-this-chapter",
+    "title": "1 · What is a divergence?",
+    "section": "What’s coming in this chapter",
+    "text": "What’s coming in this chapter\n\nDistances versus divergences\nA tour of KL, Jensen–Shannon, total variation and Wasserstein on the same pair of distributions\nWhich one to use, and when",
+    "crumbs": [
+      "Book",
+      "Part I · Information",
+      "1 · What is a divergence?"
+    ]
+  },
+  {
+    "objectID": "labs/01-kl-divergence.html",
+    "href": "labs/01-kl-divergence.html",
+    "title": "Lab 1 · Estimating KL divergence",
+    "section": "",
+    "text": "Open in Colab\nIn this lab we compute the KL divergence between two Gaussians exactly, then estimate it from samples, and see how the estimate behaves as the sample size grows.\nimport numpy as np\nimport matplotlib.pyplot as plt\ntry:\n    import sys; sys.path.insert(0, '..')\n    from assets.palette import use_style; use_style()\nexcept ImportError:\n    pass  # running in Colab without the repo: default matplotlib style\nrng = np.random.default_rng(0)"
+  },
+  {
+    "objectID": "labs/01-kl-divergence.html#exact-kl-between-two-gaussians",
+    "href": "labs/01-kl-divergence.html#exact-kl-between-two-gaussians",
+    "title": "Lab 1 · Estimating KL divergence",
+    "section": "Exact KL between two Gaussians",
+    "text": "Exact KL between two Gaussians\n\\mathrm{KL}(\\mathcal N(\\mu_1,\\sigma_1^2)\\,\\|\\,\\mathcal N(\\mu_2,\\sigma_2^2)) = \\log\\frac{\\sigma_2}{\\sigma_1} + \\frac{\\sigma_1^2 + (\\mu_1-\\mu_2)^2}{2\\sigma_2^2} - \\frac12\n\ndef kl_gauss(m1, s1, m2, s2):\n    return np.log(s2 / s1) + (s1**2 + (m1 - m2)**2) / (2 * s2**2) - 0.5\n\ndef logpdf(x, m, s):\n    return -0.5 * ((x - m) / s)**2 - np.log(s * np.sqrt(2 * np.pi))\n\nm1, s1, m2, s2 = 0.0, 1.0, 2.0, 1.4\nexact = kl_gauss(m1, s1, m2, s2)\nprint(f'Exact KL(p||q) = {exact:.4f}')\n\nExact KL(p||q) = 1.1120"
+  },
+  {
+    "objectID": "labs/01-kl-divergence.html#monte-carlo-estimate",
+    "href": "labs/01-kl-divergence.html#monte-carlo-estimate",
+    "title": "Lab 1 · Estimating KL divergence",
+    "section": "Monte Carlo estimate",
+    "text": "Monte Carlo estimate\n\\mathrm{KL}(p\\|q) = \\mathbb E_{x\\sim p}[\\log p(x) - \\log q(x)], so we can average over samples from p.\n\nns = np.unique(np.logspace(1, 4.5, 30).astype(int))\nest = [np.mean(logpdf(x, m1, s1) - logpdf(x, m2, s2)) for x in (rng.normal(m1, s1, n) for n in ns)]\n\nfig, ax = plt.subplots(figsize=(7, 3.5))\nax.semilogx(ns, est, 'o-', label='Monte Carlo estimate')\nax.axhline(exact, ls='--', label='exact')\nax.set_xlabel('number of samples'); ax.set_ylabel('KL(p||q)'); ax.legend()\nplt.show()"
+  },
+  {
+    "objectID": "papers/index.html",
+    "href": "papers/index.html",
+    "title": "Papers",
+    "section": "",
+    "text": "Five foundational papers\n\nThese five papers give an overview of the field, from information theory to transport-based learning.\n\n1948 · Information theory\nShannon, A Mathematical Theory of Communication. Introduces entropy and the information-theoretic foundations that every divergence in Part I builds on. (Shannon 1948)\n\nShannon, Claude E. 1948. “A Mathematical Theory of Communication.” Bell System Technical Journal 27 (3): 379–423.\n\n\n1951 · Divergences\nKullback & Leibler, On Information and Sufficiency. Defines what is now called the KL divergence, the most widely used divergence in machine learning. (Kullback and Leibler 1951)\n\nKullback, Solomon, and Richard A. Leibler. 1951. “On Information and Sufficiency.” The Annals of Mathematical Statistics 22 (1): 79–86.\n\n\n1967 · Divergences\nCsiszár, Information-Type Measures of Difference of Probability Distributions. Introduces f-divergences, the family that includes KL, Jensen–Shannon, total variation and Hellinger. (Csiszár 1967)\n\nCsiszár, Imre. 1967. “Information-Type Measures of Difference of Probability Distributions and Indirect Observations.” Studia Scientiarum Mathematicarum Hungarica 2: 299–318.\n\n\n1998 · Optimal transport\nJordan, Kinderlehrer & Otto, The Variational Formulation of the Fokker–Planck Equation. Shows that diffusion is a gradient flow of entropy in Wasserstein space (the JKO scheme). (Jordan et al. 1998)\n\nJordan, Richard, David Kinderlehrer, and Felix Otto. 1998. “The Variational Formulation of the Fokker–Planck Equation.” SIAM Journal on Mathematical Analysis 29 (1): 1–17.\n\n\n2017 · Machine learning\nArjovsky, Chintala & Bottou, Wasserstein GAN. Brings optimal transport into deep learning and shows why it trains better than divergences when supports don’t overlap. (Arjovsky et al. 2017)\n\nArjovsky, Martin, Soumith Chintala, and Léon Bottou. 2017. “Wasserstein Generative Adversarial Networks.” Proceedings of the 34th International Conference on Machine Learning, PMLR, vol. 70: 214–23."
+  },
+  {
+    "objectID": "papers/index.html#start-here",
+    "href": "papers/index.html#start-here",
+    "title": "Papers",
+    "section": "",
+    "text": "Five foundational papers\n\nThese five papers give an overview of the field, from information theory to transport-based learning.\n\n1948 · Information theory\nShannon, A Mathematical Theory of Communication. Introduces entropy and the information-theoretic foundations that every divergence in Part I builds on. (Shannon 1948)\n\nShannon, Claude E. 1948. “A Mathematical Theory of Communication.” Bell System Technical Journal 27 (3): 379–423.\n\n\n1951 · Divergences\nKullback & Leibler, On Information and Sufficiency. Defines what is now called the KL divergence, the most widely used divergence in machine learning. (Kullback and Leibler 1951)\n\nKullback, Solomon, and Richard A. Leibler. 1951. “On Information and Sufficiency.” The Annals of Mathematical Statistics 22 (1): 79–86.\n\n\n1967 · Divergences\nCsiszár, Information-Type Measures of Difference of Probability Distributions. Introduces f-divergences, the family that includes KL, Jensen–Shannon, total variation and Hellinger. (Csiszár 1967)\n\nCsiszár, Imre. 1967. “Information-Type Measures of Difference of Probability Distributions and Indirect Observations.” Studia Scientiarum Mathematicarum Hungarica 2: 299–318.\n\n\n1998 · Optimal transport\nJordan, Kinderlehrer & Otto, The Variational Formulation of the Fokker–Planck Equation. Shows that diffusion is a gradient flow of entropy in Wasserstein space (the JKO scheme). (Jordan et al. 1998)\n\nJordan, Richard, David Kinderlehrer, and Felix Otto. 1998. “The Variational Formulation of the Fokker–Planck Equation.” SIAM Journal on Mathematical Analysis 29 (1): 1–17.\n\n\n2017 · Machine learning\nArjovsky, Chintala & Bottou, Wasserstein GAN. Brings optimal transport into deep learning and shows why it trains better than divergences when supports don’t overlap. (Arjovsky et al. 2017)\n\nArjovsky, Martin, Soumith Chintala, and Léon Bottou. 2017. “Wasserstein Generative Adversarial Networks.” Proceedings of the 34th International Conference on Machine Learning, PMLR, vol. 70: 214–23."
+  },
+  {
+    "objectID": "papers/index.html#textbooks",
+    "href": "papers/index.html#textbooks",
+    "title": "Papers",
+    "section": "Textbooks",
+    "text": "Textbooks\n\nFigalli & Glaudo, An Invitation to Optimal Transport, Wasserstein Distances, and Gradient Flows (Figalli and Glaudo 2021)\n\n\nFigalli, Alessio, and Federico Glaudo. 2021. An Invitation to Optimal Transport, Wasserstein Distances, and Gradient Flows. EMS Textbooks in Mathematics. EMS Press."
+  },
+  {
+    "objectID": "papers/index.html#recent-work",
+    "href": "papers/index.html#recent-work",
+    "title": "Papers",
+    "section": "Recent work",
+    "text": "Recent work\n\n\n\n\n\n\nComing in step 4: recent papers tagged by metric, application and year.\n\n\n\nAlso notable: Cuturi’s Sinkhorn distances made optimal transport fast enough for everyday ML (Cuturi 2013).\n\n\n\nCuturi, Marco. 2013. “Sinkhorn Distances: Lightspeed Computation of Optimal Transport.” Advances in Neural Information Processing Systems 26."
+  }
+]
