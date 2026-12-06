@@ -57,7 +57,9 @@ format:
     reference-location: margin
     citation-location: margin
 
-bibliography: references.bib
+bibliography:
+  - references.bib
+  - zotero.bib
 
 execute:
   freeze: auto
