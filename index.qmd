@@ -1,5 +1,4 @@
 ---
-title: "Divergence Metric"
 pagetitle: "Divergence Metric · Information theory and optimal transport for machine learning"
 toc: false
 page-layout: full
