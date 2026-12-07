@@ -109,7 +109,7 @@ export function circleSplit(d3) {
   const hint = document.createElement("div");
   hint.className = "dm-hint";
   hint.textContent = "Drag p around the circle.";
-  root.append(svg.node(), legend([[C.muted, "gradient"], [C.gold, "in T<sub>p</sub>M (kept)"], [C.red, "normal (removed)", true]]), hint);
+  root.append(svg.node(), legend([[C.muted, "gradient"], [C.gold, "in the tangent space (kept)"], [C.red, "not in the tangent space (removed)", true]]), hint);
   return root;
 }
 

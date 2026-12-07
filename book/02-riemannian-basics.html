@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6e5777f4f02924642e9c13c1852f87dd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-74779e9b4b5e9f251c2efe07186bbfc3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -339,11 +339,50 @@ window.Quarto = {
 </figure>
 </div>
 <p>What makes <span class="math inline">M</span> a manifold at all is what happens when you zoom in. Take a small patch <span class="math inline">U \subseteq M</span> around any point. Up close, it looks just like flat <span class="math inline">\mathbb{R}^d</span>, in the same way that a field looks flat even though the Earth is round. The map that flattens the patch out is called a <strong>chart</strong>, written <span class="math inline">\varphi : U \to \mathbb{R}^d</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: chart
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A chart on <span class="math inline">M</span> is a pair <span class="math inline">(U, \varphi)</span>, where <span class="math inline">U \subseteq M</span> is an open set and <span class="math inline">\varphi : U \to \mathbb{R}^d</span> is a continuous map with a continuous inverse onto an open subset of <span class="math inline">\mathbb{R}^d</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: manifold
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A manifold of dimension <span class="math inline">d</span> is a space <span class="math inline">M</span> in which every point lies in the domain <span class="math inline">U</span> of some chart <span class="math inline">\varphi : U \to \mathbb{R}^d</span>. It is a smooth manifold when any two charts agree smoothly where their domains overlap.</p>
+</div>
+</div>
 <p>The sphere is also compact, meaning it is closed and bounded, but this is not part of the definition of a manifold. Flat <span class="math inline">\mathbb{R}^d</span> is itself a manifold, and it is not compact.</p>
 </section>
 <section id="embedded-submanifolds" class="level2">
 <h2 class="anchored" data-anchor-id="embedded-submanifolds">Embedded submanifolds</h2>
 <p>A chart describes a small piece of <span class="math inline">M</span>. Sometimes, though, we want to talk about a whole lower-dimensional manifold <span class="math inline">S</span> sitting smoothly inside a bigger space <span class="math inline">N</span>, with <span class="math inline">\dim S &lt; \dim N</span>. Such an <span class="math inline">S</span> is called an <strong>embedded submanifold</strong> of <span class="math inline">N</span>. Usually <span class="math inline">N = \mathbb{R}^n</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: embedded submanifold
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A subset <span class="math inline">S \subseteq N</span> is an embedded submanifold of dimension <span class="math inline">k</span> if, near each of its points, <span class="math inline">N</span> has a chart in which <span class="math inline">S</span> looks like a flat <span class="math inline">\mathbb{R}^k</span> sitting inside <span class="math inline">\mathbb{R}^{\dim N}</span>.</p>
+</div>
+</div>
 <p>The sphere <span class="math inline">S^2</span> is an embedded submanifold of <span class="math inline">\mathbb{R}^3</span>. The equator <span class="math inline">S^1</span> is, in turn, an embedded submanifold of <span class="math inline">S^2</span>. Neither is a zoomed-in patch. Each is a complete curved object that lives inside something bigger.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -377,11 +416,24 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Definition
+<span class="screen-reader-only">Note</span>Definition: tangent space
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>The tangent space <span class="math inline">T_{p}M</span> is the set of velocities <span class="math inline">\gamma'(0)</span> of all smooth curves <span class="math inline">\gamma</span> in <span class="math inline">M</span> with <span class="math inline">\gamma(0) = p</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: tangent bundle
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The tangent bundle of <span class="math inline">M</span> is the collection of all tangent spaces, <span class="math inline">TM = \{(p, v) : p \in M,\ v \in T_pM\}</span>.</p>
 </div>
 </div>
 <p>This gives us a precise way to talk about movement. The points stay on <span class="math inline">M</span>, and the moves we make from a point are constrained to its tangent space.</p>
@@ -399,12 +451,25 @@ window.Quarto = {
 <p>On a manifold, the gradient we use must itself be a tangent vector, <span class="math inline">\operatorname{grad} f(p) \in T_{p}M</span>. This is the <strong>Riemannian gradient</strong>. When <span class="math inline">M</span> is embedded in <span class="math inline">\mathbb{R}^D</span>, we find it by taking the ordinary gradient and projecting it onto <span class="math inline">T_{p}M</span>, which removes the part that is not in the tangent space. On the unit sphere the split is</p>
 <p><span class="math display">\nabla f(p) = \underbrace{\operatorname{grad} f(p)}_{\text{in } T_{p}M\text{, kept}} + \underbrace{\big(p \cdot \nabla f(p)\big)\, p}_{\text{not in } T_{p}M\text{, removed}}</span></p>
 <p>Here <span class="math inline">p \cdot \nabla f(p)</span> is the dot product, which measures how much of the gradient points along the outward direction <span class="math inline">p</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: Riemannian gradient
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For a function <span class="math inline">f</span> on an embedded manifold <span class="math inline">M \subseteq \mathbb{R}^D</span>, the Riemannian gradient <span class="math inline">\operatorname{grad} f(p)</span> is the projection of the ordinary gradient <span class="math inline">\nabla f(p)</span> onto <span class="math inline">T_pM</span>.</p>
+</div>
+</div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Interactive</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Static</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="cell">
-<div class="sourceCode cell-code hidden" id="cb2" data-startfrom="85" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 84;"><span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="fu">circleSplit</span>(d3)</span></code></pre></div>
+<div class="sourceCode cell-code hidden" id="cb2" data-startfrom="115" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 114;"><span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a><span class="fu">circleSplit</span>(d3)</span></code></pre></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-2" data-nodetype="expression">
 
@@ -412,7 +477,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="dm-caption">
-<p>The gradient at <span class="math inline">p</span> splits into a part in <span class="math inline">T_pM</span>, which is kept, and a normal part, which is removed.</p>
+<p>The gradient at <span class="math inline">p</span> splits into a part in the tangent space, which is kept, and a part not in the tangent space, which is removed.</p>
 </div>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -428,12 +493,25 @@ window.Quarto = {
 <p>The gradient gives both the direction to move and how steep the slope is. How far we actually move is set by the step size <span class="math inline">\eta</span>.</p>
 <p>There is one more detail. The tangent space keeps us on the manifold only to first order. A straight step along the tangent plane drifts very slightly off a curved surface, so after each step we nudge the point back on. This nudge is called a <strong>retraction</strong>. On the sphere it is as simple as rescaling to length 1:</p>
 <p><span class="math display">\text{step:}\quad y = x - \eta\,\operatorname{grad} f(x), \qquad \text{retract:}\quad x_{\text{new}} = \frac{y}{\|y\|}.</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: retraction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A retraction on <span class="math inline">M</span> is a smooth map <span class="math inline">R_p : T_pM \to M</span> for each point <span class="math inline">p</span>, with <span class="math inline">R_p(0) = p</span>, that agrees with moving along <span class="math inline">v</span> to first order. On the unit sphere, <span class="math inline">R_p(v) = (p + v)/\|p + v\|</span>.</p>
+</div>
+</div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Interactive</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Static</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="cell">
-<div class="sourceCode cell-code hidden" id="cb3" data-startfrom="110" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 109;"><span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a><span class="fu">circleStep</span>(d3)</span></code></pre></div>
+<div class="sourceCode cell-code hidden" id="cb3" data-startfrom="146" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 145;"><span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a><span class="fu">circleStep</span>(d3)</span></code></pre></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-3" data-nodetype="expression">
 
@@ -464,6 +542,19 @@ window.Quarto = {
 <p>where <span class="math inline">p_i</span> is the probability of outcome <span class="math inline">i</span>. For example, <span class="math inline">p = (0.5, 0.3, 0.2)</span> says that outcome 1 happens half the time, outcome 2 happens 30% of the time and outcome 3 happens 20% of the time. To be a valid distribution, the numbers must follow two rules: each <span class="math inline">p_i \ge 0</span>, and they must add up to 1, so <span class="math inline">p_1 + p_2 + p_3 = 1</span>. Here <span class="math inline">0.5 + 0.3 + 0.2 = 1</span>, so this <span class="math inline">p</span> is valid.</p>
 <p>Panel (a) of the figure below draws this distribution as a bar chart. The key step is to read the same three numbers as the coordinates of a single point in <span class="math inline">\mathbb{R}^3</span>, with <span class="math inline">p_1</span>, <span class="math inline">p_2</span> and <span class="math inline">p_3</span> as the three axes. Every distribution becomes one point.</p>
 <p>Panel (b) shows where all the valid points end up. The rule <span class="math inline">p_1 + p_2 + p_3 = 1</span> picks out a flat sheet, and the rule <span class="math inline">p_i \ge 0</span> cuts that sheet down to a triangle. Its corners are the most extreme distributions: <span class="math inline">(1, 0, 0)</span> means outcome 1 always happens, and similarly for the other two. Points near the middle spread the probability more evenly. This triangle is called the <strong>probability simplex</strong>, and it plays the role that the sphere played earlier: it is the set of valid answers.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: probability simplex
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The probability simplex over <span class="math inline">n</span> outcomes is <span class="math inline">\Delta^{n-1} = \{\, p \in \mathbb{R}^n : p_i \ge 0,\ p_1 + \dots + p_n = 1 \,\}</span>.</p>
+</div>
+</div>
 <p>Panel (c) asks which moves from <span class="math inline">p</span> give another valid distribution, meaning three numbers that are still at least 0 and still add up to 1. In the picture, that means staying on the triangle. A move adds a small change <span class="math inline">v = (v_1, v_2, v_3)</span> to each probability. Take <span class="math inline">v = (+0.2, -0.1, -0.1)</span>. The new point is</p>
 <p><span class="math display">p + v = (0.7, 0.2, 0.1), \qquad 0.7 + 0.2 + 0.1 = 1,</span></p>
 <p>so we are still on the triangle. Now take <span class="math inline">v = (+0.2, 0, 0)</span>. The new point is</p>
@@ -476,7 +567,7 @@ window.Quarto = {
 <div class="tab-content">
 <div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
 <div class="cell">
-<div class="sourceCode cell-code hidden" id="cb4" data-startfrom="159" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 158;"><span id="cb4-159"><a href="#cb4-159" aria-hidden="true" tabindex="-1"></a><span class="fu">simplexMoves</span>(d3)</span></code></pre></div>
+<div class="sourceCode cell-code hidden" id="cb4" data-startfrom="201" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 200;"><span id="cb4-201"><a href="#cb4-201" aria-hidden="true" tabindex="-1"></a><span class="fu">simplexMoves</span>(d3)</span></code></pre></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-4" data-nodetype="expression">
 
@@ -506,7 +597,7 @@ window.Quarto = {
 <div class="tab-content">
 <div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
 <div class="cell">
-<div class="sourceCode cell-code hidden" id="cb5" data-startfrom="186" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 185;"><span id="cb5-186"><a href="#cb5-186" aria-hidden="true" tabindex="-1"></a><span class="fu">modelCurve</span>(d3)</span></code></pre></div>
+<div class="sourceCode cell-code hidden" id="cb5" data-startfrom="228" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 227;"><span id="cb5-228"><a href="#cb5-228" aria-hidden="true" tabindex="-1"></a><span class="fu">modelCurve</span>(d3)</span></code></pre></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-5" data-nodetype="expression">
 
@@ -534,6 +625,19 @@ window.Quarto = {
 <li>tangent vectors, which are the directions in which we can change the distribution;</li>
 <li>a metric, which says how big a step is.</li>
 </ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: Riemannian metric
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A Riemannian metric on <span class="math inline">M</span> gives each point <span class="math inline">p</span> an inner product <span class="math inline">\langle u, v \rangle_p</span> on <span class="math inline">T_pM</span> that varies smoothly with <span class="math inline">p</span>. It sets the length of tangent vectors, and so the size of a step.</p>
+</div>
+</div>
 <p>We now have the tangent vectors. The metric is a bigger story: the natural ruler for distributions comes from the KL divergence and is called the <strong>Fisher metric</strong>, and using it turns gradient descent into <strong>natural gradient descent</strong>. That story has its own chapter, <a href="../book/03-fisher-natural-gradient.html">Fisher information and natural gradient</a>.</p>
 </section>
 <section id="looking-ahead" class="level2">
@@ -541,6 +645,19 @@ window.Quarto = {
 <p>Two ideas grow out of this chapter. The first is distance. The <strong>Riemannian distance</strong> between two points is the length of the shortest curve between them, a <strong>geodesic</strong>:</p>
 <p><span class="math display">d(p, q) = \inf_{\gamma} L(\gamma),</span></p>
 <p>where <span class="math inline">L(\gamma)</span> here is the length of the curve <span class="math inline">\gamma</span> joining <span class="math inline">p</span> to <span class="math inline">q</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: Riemannian distance and geodesic
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The Riemannian distance <span class="math inline">d(p, q)</span> is the infimum of the lengths of curves in <span class="math inline">M</span> from <span class="math inline">p</span> to <span class="math inline">q</span>. A geodesic is a curve that locally has the shortest length between its points.</p>
+</div>
+</div>
 <p>The second is <strong>gradient flow</strong>, which is gradient descent with infinitely small steps. Measuring those steps with the Wasserstein metric gives Wasserstein gradient flows, as in Figalli and Glaudo.</p>
 
 
