@@ -1,31 +1,51 @@
 ---
-title: "The Book"
-subtitle: "Divergences and optimal transport for machine learning"
+title: "A Wander Through Divergence Metrics"
+subtitle: "How the book fits together"
+toc: false
+page-layout: full
+sidebar: false
 ---
 
 ::: {.eyebrow}
-Draft outline
+Map of the book
 :::
 
-The book is in three parts. Part I builds the information-theoretic view of comparing distributions. Part II treats families of distributions as curved spaces. Part III builds the geometric view through optimal transport, following the structure of Figalli & Glaudo, *An Invitation to Optimal Transport, Wasserstein Distances, and Gradient Flows* [@figalli2021invitation]. Each chapter pairs with a lab and a short lecture.
+The book has four parts and an appendix. Arrows show the reading order within each part, and coloured lines show where ideas from one part reappear in another.
 
-## Part I · Information
+```{=html}
+{{< include _bookmap.html >}}
+```
 
-1. **What is a divergence?** Comparing distributions, and what a "distance" should and should not do. → [Chapter 1](01-what-is-a-divergence.qmd)
-2. **Entropy and information.** Shannon entropy, cross-entropy, mutual information [@shannon1948mathematical].
-3. **Kullback–Leibler divergence.** Definition, asymmetry, forward vs. reverse KL, and maximum likelihood [@kullback1951information].
-4. **The f-divergence family.** Jensen–Shannon, total variation, Hellinger, χ² [@csiszar1967information].
-5. **Divergences in learning.** Variational inference, GANs and f-GANs, distillation.
+## Part I · Foundations
 
-## Part II · Geometry
+1. What is a probability distribution? A dice example, then distributions from text, image and survey data.
+2. Measuring difference. Metrics vs divergences, the triangle inequality, and their uses in machine learning.
 
-6. **Riemannian basics.** Manifolds, tangent spaces, the Riemannian gradient, and distributions as a manifold. → [Chapter](02-riemannian-basics.qmd)
-7. **Fisher information and natural gradient.** KL zoomed in, the Fisher metric, and natural gradient descent. → [Draft](03-fisher-natural-gradient.qmd)
+## Part II · Information
 
-## Part III · Transport
+3. Shannon entropy
+4. Information and surprise
+5. KL divergence
+6. Cross-entropy and maximum likelihood. Why minimising KL is the same as minimising the cross-entropy loss.
+7. Jensen–Shannon divergence
+8. f-divergences. KL, Jensen–Shannon, total variation, Hellinger and χ² from one formula.
+9. Mutual information. KL applied to dependence between variables, with feature selection and InfoNCE.
 
-8. **Monge and Kantorovich.** Moving mass at minimum cost.
-9. **Wasserstein distances.** Geometry on the space of distributions, and why it helps when supports don't overlap.
-10. **Computational optimal transport.** Entropic regularisation and Sinkhorn [@cuturi2013sinkhorn].
-11. **Gradient flows.** The JKO scheme and diffusion as a flow in Wasserstein space [@jordan1998variational].
-12. **Transport in learning.** Wasserstein GANs [@arjovsky2017wasserstein], flow matching and diffusion models.
+## Part III · Transport and geometry
+
+10. Optimal transport foundations
+11. Wasserstein distance
+12. Computing optimal transport. Sinkhorn's algorithm and sliced Wasserstein.
+13. Kernel distances and MMD
+14. [Riemannian basics](02-riemannian-basics.qmd)
+15. [Fisher information and natural gradient](03-fisher-natural-gradient.qmd) (draft)
+16. Wasserstein gradient flows. Gradient flows on the space of distributions, the core of @figalli2021invitation.
+
+## Part IV · Practice
+
+17. Estimating divergences from data. Histogram, kernel and nearest-neighbour estimators, and their pitfalls.
+18. Applications. GANs, drift detection, fairness and evaluation.
+
+## Appendix
+
+A. Measure theory. Borel sets, pushforwards and absolute continuity ($P \ll Q$).
