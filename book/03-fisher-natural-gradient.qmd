@@ -52,6 +52,12 @@ $$\mathrm{KL}(p \,\|\, q) = \sum_i p_i \log \frac{p_i}{q_i},$$
 
 and for densities $p(x)$ and $q(x)$ the sum becomes an integral, $\int p(x) \log \frac{p(x)}{q(x)}\, dx$. It is zero when $p$ and $q$ are the same, and it grows as they come apart. The term $\log \frac{p_i}{q_i}$ is large when $q$ gives a small probability to an outcome that $p$ thinks is likely, so KL is especially sensitive to relative changes in probability.
 
+::: {.callout-note}
+## Definition: KL divergence
+
+For distributions $p$ and $q$ on the same outcomes, $\mathrm{KL}(p \,\|\, q) = \sum_i p_i \log \dfrac{p_i}{q_i}$, or $\int p(x) \log \dfrac{p(x)}{q(x)}\, dx$ for densities. It is defined when $q_i = 0$ only where $p_i = 0$.
+:::
+
 KL is not symmetric: $\mathrm{KL}(p\,\|\,q)$ and $\mathrm{KL}(q\,\|\,p)$ are usually different. This matters in practice. Suppose the data $p$ has two bumps and we try to fit a single bell curve $q$ to it. Minimising $\mathrm{KL}(p\,\|\,q)$ forces $q$ to put probability wherever $p$ does, so it spreads out over both bumps. Minimising $\mathrm{KL}(q\,\|\,p)$ punishes $q$ for putting probability where $p$ has none, so it settles on one bump.
 
 ::: {.panel-tabset}
@@ -80,6 +86,12 @@ Now return to the question of small steps. If we change $\theta$ by a small amou
 $$\mathrm{KL}\big(p_{\theta} \,\|\, p_{\theta+\delta}\big) \approx \tfrac{1}{2}\, \delta^{\top} g(\theta)\, \delta,$$
 
 where $g(\theta)$ is the **Fisher information**. With one parameter this reads $\tfrac12 g(\theta)\,\delta^2$, so $g(\theta)$ is simply a sensitivity reading: how much the distribution changes, per small change in $\theta$, at the current value of $\theta$. With several parameters $g(\theta)$ is a matrix, the **Fisher information matrix**, and it defines the **Fisher metric** on the space of distributions.
+
+::: {.callout-note}
+## Definition: Fisher information
+
+For a family $p_\theta$, the Fisher information is $g(\theta) = \mathbb{E}_{x \sim p_\theta}\big[\nabla_\theta \log p_\theta(x)\, \nabla_\theta \log p_\theta(x)^{\top}\big]$. Used as a Riemannian metric on the parameters, it is called the Fisher metric.
+:::
 
 For the bell curve, the Fisher information for the mean is $1/\sigma^2$. A narrow curve has a large $g$ and is sensitive; a wide curve has a small $g$ and is less sensitive, exactly as in the first figure.
 
@@ -119,6 +131,12 @@ where $L$ is the loss and $\eta$ is the step size. It uses the same $\eta$ every
 $$\theta_{\text{new}} = \theta - \eta\, g(\theta)^{-1} \nabla_{\theta} L.$$
 
 It takes small steps in $\theta$ where the distribution is sensitive and larger ones where it is not, so that each step changes the distribution by a sensible amount. Put another way, it is the steepest way downhill when step size is measured in KL rather than in $\theta$.
+
+::: {.callout-note}
+## Definition: natural gradient
+
+The natural gradient of a loss $L$ is $\tilde\nabla_\theta L = g(\theta)^{-1} \nabla_\theta L$, the ordinary gradient rescaled by the inverse Fisher information. Natural gradient descent updates $\theta_{\text{new}} = \theta - \eta\, \tilde\nabla_\theta L$.
+:::
 
 The two-flip model shows the difference clearly. Suppose the data were generated with $\theta = 0.9$, and the loss $L$ measures how badly $p_{\theta}$ fits it. Working it out, the ordinary update is
 

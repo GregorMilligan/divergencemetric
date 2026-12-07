@@ -23,11 +23,29 @@ Here $d$ counts the directions you can move in while staying on $M$, and $D$ cou
 
 What makes $M$ a manifold at all is what happens when you zoom in. Take a small patch $U \subseteq M$ around any point. Up close, it looks just like flat $\mathbb{R}^d$, in the same way that a field looks flat even though the Earth is round. The map that flattens the patch out is called a **chart**, written $\varphi : U \to \mathbb{R}^d$.
 
+::: {.callout-note}
+## Definition: chart
+
+A chart on $M$ is a pair $(U, \varphi)$, where $U \subseteq M$ is an open set and $\varphi : U \to \mathbb{R}^d$ is a continuous map with a continuous inverse onto an open subset of $\mathbb{R}^d$.
+:::
+
+::: {.callout-note}
+## Definition: manifold
+
+A manifold of dimension $d$ is a space $M$ in which every point lies in the domain $U$ of some chart $\varphi : U \to \mathbb{R}^d$. It is a smooth manifold when any two charts agree smoothly where their domains overlap.
+:::
+
 The sphere is also compact, meaning it is closed and bounded, but this is not part of the definition of a manifold. Flat $\mathbb{R}^d$ is itself a manifold, and it is not compact.
 
 ## Embedded submanifolds
 
 A chart describes a small piece of $M$. Sometimes, though, we want to talk about a whole lower-dimensional manifold $S$ sitting smoothly inside a bigger space $N$, with $\dim S < \dim N$. Such an $S$ is called an **embedded submanifold** of $N$. Usually $N = \mathbb{R}^n$.
+
+::: {.callout-note}
+## Definition: embedded submanifold
+
+A subset $S \subseteq N$ is an embedded submanifold of dimension $k$ if, near each of its points, $N$ has a chart in which $S$ looks like a flat $\mathbb{R}^k$ sitting inside $\mathbb{R}^{\dim N}$.
+:::
 
 The sphere $S^2$ is an embedded submanifold of $\mathbb{R}^3$. The equator $S^1$ is, in turn, an embedded submanifold of $S^2$. Neither is a zoomed-in patch. Each is a complete curved object that lives inside something bigger.
 
@@ -50,9 +68,15 @@ Now imagine every possible curve through $p$: the ant heading north, east, south
 ![The velocities of curves through $p$ fill the tangent plane $T_pM$.](figures/riemannian-tangent-plane.png){fig-alt="Several curves on a sphere through p, with velocity arrows lying in a flat plane"}
 
 ::: {.callout-note}
-## Definition
+## Definition: tangent space
 
 The tangent space $T_{p}M$ is the set of velocities $\gamma'(0)$ of all smooth curves $\gamma$ in $M$ with $\gamma(0) = p$.
+:::
+
+::: {.callout-note}
+## Definition: tangent bundle
+
+The tangent bundle of $M$ is the collection of all tangent spaces, $TM = \{(p, v) : p \in M,\ v \in T_pM\}$.
 :::
 
 This gives us a precise way to talk about movement. The points stay on $M$, and the moves we make from a point are constrained to its tangent space.
@@ -77,6 +101,12 @@ $$\nabla f(p) = \underbrace{\operatorname{grad} f(p)}_{\text{in } T_{p}M\text{, 
 
 Here $p \cdot \nabla f(p)$ is the dot product, which measures how much of the gradient points along the outward direction $p$.
 
+::: {.callout-note}
+## Definition: Riemannian gradient
+
+For a function $f$ on an embedded manifold $M \subseteq \mathbb{R}^D$, the Riemannian gradient $\operatorname{grad} f(p)$ is the projection of the ordinary gradient $\nabla f(p)$ onto $T_pM$.
+:::
+
 ::: {.panel-tabset}
 
 ### Interactive
@@ -87,7 +117,7 @@ circleSplit(d3)
 ```
 
 ::: {.dm-caption}
-The gradient at $p$ splits into a part in $T_pM$, which is kept, and a normal part, which is removed.
+The gradient at $p$ splits into a part in the tangent space, which is kept, and a part not in the tangent space, which is removed.
 :::
 
 ### Static
@@ -101,6 +131,12 @@ The gradient gives both the direction to move and how steep the slope is. How fa
 There is one more detail. The tangent space keeps us on the manifold only to first order. A straight step along the tangent plane drifts very slightly off a curved surface, so after each step we nudge the point back on. This nudge is called a **retraction**. On the sphere it is as simple as rescaling to length 1:
 
 $$\text{step:}\quad y = x - \eta\,\operatorname{grad} f(x), \qquad \text{retract:}\quad x_{\text{new}} = \frac{y}{\|y\|}.$$
+
+::: {.callout-note}
+## Definition: retraction
+
+A retraction on $M$ is a smooth map $R_p : T_pM \to M$ for each point $p$, with $R_p(0) = p$, that agrees with moving along $v$ to first order. On the unit sphere, $R_p(v) = (p + v)/\|p + v\|$.
+:::
 
 ::: {.panel-tabset}
 
@@ -136,6 +172,12 @@ where $p_i$ is the probability of outcome $i$. For example, $p = (0.5, 0.3, 0.2)
 Panel (a) of the figure below draws this distribution as a bar chart. The key step is to read the same three numbers as the coordinates of a single point in $\mathbb{R}^3$, with $p_1$, $p_2$ and $p_3$ as the three axes. Every distribution becomes one point.
 
 Panel (b) shows where all the valid points end up. The rule $p_1 + p_2 + p_3 = 1$ picks out a flat sheet, and the rule $p_i \ge 0$ cuts that sheet down to a triangle. Its corners are the most extreme distributions: $(1, 0, 0)$ means outcome 1 always happens, and similarly for the other two. Points near the middle spread the probability more evenly. This triangle is called the **probability simplex**, and it plays the role that the sphere played earlier: it is the set of valid answers.
+
+::: {.callout-note}
+## Definition: probability simplex
+
+The probability simplex over $n$ outcomes is $\Delta^{n-1} = \{\, p \in \mathbb{R}^n : p_i \ge 0,\ p_1 + \dots + p_n = 1 \,\}$.
+:::
 
 Panel (c) asks which moves from $p$ give another valid distribution, meaning three numbers that are still at least 0 and still add up to 1. In the picture, that means staying on the triangle. A move adds a small change $v = (v_1, v_2, v_3)$ to each probability. Take $v = (+0.2, -0.1, -0.1)$. The new point is
 
@@ -206,6 +248,12 @@ Its entries add up to $2\theta + 2 - 4\theta + 2\theta - 2 = 0$, so it is a vali
 - tangent vectors, which are the directions in which we can change the distribution;
 - a metric, which says how big a step is.
 
+::: {.callout-note}
+## Definition: Riemannian metric
+
+A Riemannian metric on $M$ gives each point $p$ an inner product $\langle u, v \rangle_p$ on $T_pM$ that varies smoothly with $p$. It sets the length of tangent vectors, and so the size of a step.
+:::
+
 We now have the tangent vectors. The metric is a bigger story: the natural ruler for distributions comes from the KL divergence and is called the **Fisher metric**, and using it turns gradient descent into **natural gradient descent**. That story has its own chapter, [Fisher information and natural gradient](03-fisher-natural-gradient.qmd).
 
 ## Looking ahead
@@ -215,5 +263,11 @@ Two ideas grow out of this chapter. The first is distance. The **Riemannian dist
 $$d(p, q) = \inf_{\gamma} L(\gamma),$$
 
 where $L(\gamma)$ here is the length of the curve $\gamma$ joining $p$ to $q$.
+
+::: {.callout-note}
+## Definition: Riemannian distance and geodesic
+
+The Riemannian distance $d(p, q)$ is the infimum of the lengths of curves in $M$ from $p$ to $q$. A geodesic is a curve that locally has the shortest length between its points.
+:::
 
 The second is **gradient flow**, which is gradient descent with infinitely small steps. Measuring those steps with the Wasserstein metric gives Wasserstein gradient flows, as in Figalli and Glaudo.

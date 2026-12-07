@@ -1,51 +1,63 @@
 ---
 title: "A Wander Through Divergence Metrics"
-subtitle: "How the book fits together"
 toc: false
 page-layout: full
 sidebar: false
+page-navigation: false
 ---
 
-::: {.eyebrow}
-Map of the book
+Four parts and an appendix. Chapters in blue are ready to read.
+
+::: {.dm-contents}
+
+::: {.dm-part}
+[Part I]{.eyebrow-sm}
+
+### Foundations
+
+1. Distributions
+2. Measuring difference
 :::
 
-The book has four parts and an appendix. Arrows show the reading order within each part, and coloured lines show where ideas from one part reappear in another.
+::: {.dm-part}
+[Part II]{.eyebrow-sm}
 
-```{=html}
-{{< include _bookmap.html >}}
-```
-
-## Part I · Foundations
-
-1. What is a probability distribution? A dice example, then distributions from text, image and survey data.
-2. Measuring difference. Metrics vs divergences, the triangle inequality, and their uses in machine learning.
-
-## Part II · Information
+### Information
 
 3. Shannon entropy
 4. Information and surprise
 5. KL divergence
-6. Cross-entropy and maximum likelihood. Why minimising KL is the same as minimising the cross-entropy loss.
+6. Cross-entropy and maximum likelihood
 7. Jensen–Shannon divergence
-8. f-divergences. KL, Jensen–Shannon, total variation, Hellinger and χ² from one formula.
-9. Mutual information. KL applied to dependence between variables, with feature selection and InfoNCE.
+8. f-divergences
+9. Mutual information
+:::
 
-## Part III · Transport and geometry
+::: {.dm-part}
+[Part III]{.eyebrow-sm}
 
-10. Optimal transport foundations
+### Transport and geometry
+
+10. Optimal transport
 11. Wasserstein distance
-12. Computing optimal transport. Sinkhorn's algorithm and sliced Wasserstein.
+12. Computing optimal transport
 13. Kernel distances and MMD
 14. [Riemannian basics](02-riemannian-basics.qmd)
-15. [Fisher information and natural gradient](03-fisher-natural-gradient.qmd) (draft)
-16. Wasserstein gradient flows. Gradient flows on the space of distributions, the core of @figalli2021invitation.
+15. [Fisher information and natural gradient](03-fisher-natural-gradient.qmd)
+16. Wasserstein gradient flows
+:::
 
-## Part IV · Practice
+::: {.dm-part}
+[Part IV]{.eyebrow-sm}
 
-17. Estimating divergences from data. Histogram, kernel and nearest-neighbour estimators, and their pitfalls.
-18. Applications. GANs, drift detection, fairness and evaluation.
+### Practice
 
-## Appendix
+17. Estimating divergences from data
+18. Applications
+:::
 
-A. Measure theory. Borel sets, pushforwards and absolute continuity ($P \ll Q$).
+:::
+
+::: {.dm-appendix}
+[Appendix]{.eyebrow-sm} Measure theory
+:::

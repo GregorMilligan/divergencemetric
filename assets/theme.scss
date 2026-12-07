@@ -110,15 +110,16 @@ figure img, .quarto-figure img, .cell-output-display img { max-width: 100%; heig
 .dm-caption { font-size: 0.9rem; color: $muted; margin-top: 0.4rem; }
 .panel-tabset .nav-link { font-family: $font-family-monospace; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
 
-// ---------- book map ----------
-.dm-bookmap-wrap { overflow-x: auto; margin: 1.5rem 0 2.5rem; }
-.dm-bookmap { width: 100%; min-width: 820px; height: auto; display: block; }
-.dm-bookmap .bm-eyebrow { font-family: $font-family-monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; fill: $blue; }
-.dm-bookmap .bm-part { font-family: $font-family-sans-serif; font-size: 20px; font-weight: 400; fill: $ink; }
-.dm-bookmap .bm-num { font-family: $font-family-monospace; font-size: 13px; font-weight: 500; }
-.dm-bookmap .bm-title { font-family: $font-family-sans-serif; font-size: 15.5px; }
-.dm-bookmap .bm-note { font-family: $font-family-sans-serif; font-size: 14px; font-style: italic; fill: $muted; }
-.dm-bookmap .bm-legend { font-family: $font-family-sans-serif; font-size: 15px; }
-.dm-bookmap a, .dm-bookmap a text { text-decoration: none; }
-.dm-bookmap .bm-link rect { transition: fill .15s; }
-.dm-bookmap .bm-link:hover rect { fill: darken($blue, 8%); }
+// ---------- book contents ----------
+.dm-contents { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; margin: 2.2rem 0 1.5rem; }
+@media (max-width: 1100px) { .dm-contents { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .dm-contents { grid-template-columns: 1fr; } }
+.dm-part h3 { font-size: 1.25rem; font-weight: 400; margin: 0.2rem 0 0.9rem; color: $ink; white-space: nowrap; }
+.dm-part ol { padding-left: 2.1rem; margin: 0; }
+.dm-part li { font-size: 0.98rem; line-height: 1.45; margin: 0 0 0.55rem; color: $body-ink; padding-left: 0.3rem; }
+.dm-part li::marker { font-family: $font-family-monospace; font-size: 0.78rem; color: $muted; }
+.dm-part li a { color: $blue; text-decoration: none; border-bottom: 1px solid rgba($blue, 0.35); }
+.dm-part li a:hover { border-bottom-color: $blue; }
+.eyebrow-sm { font-family: $font-family-monospace; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.7rem; color: $muted; }
+.dm-appendix { border-top: 1px solid $rule; padding-top: 1rem; margin-top: 0.5rem; color: $muted; font-size: 0.98rem; }
+.dm-appendix .eyebrow-sm { margin-right: 0.9rem; }
