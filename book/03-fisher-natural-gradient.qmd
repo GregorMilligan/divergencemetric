@@ -1,0 +1,154 @@
+---
+title: "Fisher information and natural gradient"
+toc-depth: 2
+code-copy: false
+---
+
+::: {.callout-warning appearance="simple"}
+**Early draft.** This chapter is still being written and will change.
+:::
+
+```{ojs}
+//| echo: false
+import { bellShift, klAsymmetry, sensitivity, race } from "../assets/interactive.js"
+```
+
+## Where we are
+
+In [Riemannian basics](02-riemannian-basics.qmd) we saw that a family of distributions $p_{\theta}$, described by parameters $\theta$, forms a curved space. To run gradient descent on that space we need two things: tangent vectors, which say which directions we can move in, and a metric, which says how big a step is. This chapter is about the metric.
+
+The question it answers is simple to state. When we change the parameters by a small amount, how much has the distribution actually changed?
+
+## Same change, different effect
+
+Take a bell curve with mean $\mu$ and width $\sigma$, and move its mean from 0 to 0.5. If the curve is narrow, the old and new curves barely overlap: the distribution has changed a great deal. If the curve is wide, the two almost sit on top of each other: hardly anything has changed.
+
+::: {.panel-tabset}
+
+### Interactive
+
+```{ojs}
+//| echo: false
+bellShift(d3)
+```
+
+::: {.dm-caption}
+The same shift of the mean changes a narrow bell curve more than a wide one.
+:::
+
+### Static
+
+![Moving the mean by the same amount changes a narrow bell curve far more than a wide one.](figures/fisher-0-same-shift.png){fig-alt="Two panels each showing a bell curve before and after its mean moves from 0 to 0.5; the narrow curves barely overlap and the wide curves almost coincide"}
+
+:::
+
+So the size of a change in $\theta$ tells us very little on its own. What we care about is the size of the change in the distribution, and for that we need a way to compare two distributions.
+
+## Comparing two distributions: KL divergence
+
+The **Kullback–Leibler divergence** compares a distribution $p$ with another distribution $q$. For outcomes $i$ with probabilities $p_i$ and $q_i$,
+
+$$\mathrm{KL}(p \,\|\, q) = \sum_i p_i \log \frac{p_i}{q_i},$$
+
+and for densities $p(x)$ and $q(x)$ the sum becomes an integral, $\int p(x) \log \frac{p(x)}{q(x)}\, dx$. It is zero when $p$ and $q$ are the same, and it grows as they come apart. The term $\log \frac{p_i}{q_i}$ is large when $q$ gives a small probability to an outcome that $p$ thinks is likely, so KL is especially sensitive to relative changes in probability.
+
+KL is not symmetric: $\mathrm{KL}(p\,\|\,q)$ and $\mathrm{KL}(q\,\|\,p)$ are usually different. This matters in practice. Suppose the data $p$ has two bumps and we try to fit a single bell curve $q$ to it. Minimising $\mathrm{KL}(p\,\|\,q)$ forces $q$ to put probability wherever $p$ does, so it spreads out over both bumps. Minimising $\mathrm{KL}(q\,\|\,p)$ punishes $q$ for putting probability where $p$ has none, so it settles on one bump.
+
+::: {.panel-tabset}
+
+### Interactive
+
+```{ojs}
+//| echo: false
+klAsymmetry(d3)
+```
+
+::: {.dm-caption}
+Minimising $\mathrm{KL}(p\,\|\,q)$ covers both bumps, while minimising $\mathrm{KL}(q\,\|\,p)$ settles on one.
+:::
+
+### Static
+
+![Fitting one bell curve to two bumps: minimising $\mathrm{KL}(p\,\|\,q)$ spreads over both bumps, while minimising $\mathrm{KL}(q\,\|\,p)$ picks one.](figures/kl-asymmetry.png){fig-alt="Two panels with a two-bump density; on the left a wide bell curve covers both bumps, on the right a narrow bell curve sits on the left bump"}
+
+:::
+
+## Fisher information: KL zoomed in
+
+Now return to the question of small steps. If we change $\theta$ by a small amount $\delta$, the KL divergence between the old and new distributions is approximately
+
+$$\mathrm{KL}\big(p_{\theta} \,\|\, p_{\theta+\delta}\big) \approx \tfrac{1}{2}\, \delta^{\top} g(\theta)\, \delta,$$
+
+where $g(\theta)$ is the **Fisher information**. With one parameter this reads $\tfrac12 g(\theta)\,\delta^2$, so $g(\theta)$ is simply a sensitivity reading: how much the distribution changes, per small change in $\theta$, at the current value of $\theta$. With several parameters $g(\theta)$ is a matrix, the **Fisher information matrix**, and it defines the **Fisher metric** on the space of distributions.
+
+For the bell curve, the Fisher information for the mean is $1/\sigma^2$. A narrow curve has a large $g$ and is sensitive; a wide curve has a small $g$ and is less sensitive, exactly as in the first figure.
+
+For a second example, take the two-flip model from the previous chapter: flip a coin twice, where $\theta$ is the probability of heads, and count the heads. Its Fisher information is
+
+$$g(\theta) = \frac{2}{\theta(1-\theta)}.$$
+
+This is large near $\theta = 0$ and $\theta = 1$ and smallest at $\theta = 0.5$. Near the edges, a small change in $\theta$ makes a rare outcome several times more likely, which KL counts as a big change.
+
+::: {.panel-tabset}
+
+### Interactive
+
+```{ojs}
+//| echo: false
+sensitivity(d3)
+```
+
+::: {.dm-caption}
+The two-flip model is more sensitive to $\theta$ near the edges and less sensitive in the middle.
+:::
+
+### Static
+
+![For the two-flip model, the distribution is most sensitive to $\theta$ near the edges and least sensitive in the middle.](figures/fisher-1-sensitivity.png){fig-alt="A U-shaped curve of the Fisher information against theta, high near 0 and 1 and lowest at 0.5, with point A marked sensitive and point B marked less sensitive"}
+
+:::
+
+## Natural gradient descent
+
+Ordinary gradient descent updates the parameters by
+
+$$\theta_{\text{new}} = \theta - \eta\, \nabla_{\theta} L,$$
+
+where $L$ is the loss and $\eta$ is the step size. It uses the same $\eta$ everywhere, so it ignores how sensitive the distribution is. **Natural gradient descent** divides by the sensitivity:
+
+$$\theta_{\text{new}} = \theta - \eta\, g(\theta)^{-1} \nabla_{\theta} L.$$
+
+It takes small steps in $\theta$ where the distribution is sensitive and larger ones where it is not, so that each step changes the distribution by a sensible amount. Put another way, it is the steepest way downhill when step size is measured in KL rather than in $\theta$.
+
+The two-flip model shows the difference clearly. Suppose the data were generated with $\theta = 0.9$, and the loss $L$ measures how badly $p_{\theta}$ fits it. Working it out, the ordinary update is
+
+$$\theta_{\text{new}} = \theta - \eta\, \frac{2(\theta - 0.9)}{\theta(1-\theta)},$$
+
+and dividing by $g(\theta)$ gives the natural update
+
+$$\theta_{\text{new}} = \theta - \eta\, (\theta - 0.9).$$
+
+The ordinary update has $\theta(1-\theta)$ on the bottom, which is tiny near the edges. Starting at $\theta = 0.03$, it either takes an enormous first step that leaves the valid range, or, with a smaller $\eta$, crawls. The natural update just moves a fixed fraction of the way towards 0.9 each time.
+
+::: {.panel-tabset}
+
+### Interactive
+
+```{ojs}
+//| echo: false
+race(d3)
+```
+
+::: {.dm-caption}
+Gradient descent either leaves the valid range or crawls, while natural gradient moves steadily to the best value.
+:::
+
+### Static
+
+![Starting from $\theta = 0.03$, ordinary gradient descent either leaves the valid range or crawls, while natural gradient moves steadily to the best value.](figures/fisher-2-fitting.png){fig-alt="Parameter value against step for three methods: a dashed red line jumping above 1, a grey line rising slowly, and a green line rising steadily towards 0.9"}
+
+:::
+
+## Looking ahead
+
+On the sphere, the gradient had to be projected so that our steps respected the shape of the space. Here, $g(\theta)^{-1}$ plays the same role: it reshapes the ordinary gradient so that steps respect the shape of the space of distributions, as measured by KL. Other ways of measuring distance between distributions, such as the Wasserstein distance, lead to other geometries and other gradient flows.

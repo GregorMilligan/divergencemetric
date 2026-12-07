@@ -1,5 +1,5 @@
 ---
-title: "1 · What is a divergence?"
+title: "What is a divergence?"
 subtitle: "Comparing probability distributions"
 ---
 

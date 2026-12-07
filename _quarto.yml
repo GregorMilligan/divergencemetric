@@ -3,6 +3,7 @@ project:
   output-dir: _site
   resources:
     - CNAME
+    - assets/interactive.js
 
 website:
   title: "Divergence Metric"
@@ -37,7 +38,11 @@ website:
         - section: "Part I · Information"
           contents:
             - book/01-what-is-a-divergence.qmd
-        - section: "Part II · Transport"
+        - section: "Part II · Geometry"
+          contents:
+            - book/02-riemannian-basics.qmd
+            - book/03-fisher-natural-gradient.qmd
+        - section: "Part III · Transport"
           contents: []
   page-footer:
     left: "© 2026 Gregor Milligan"
