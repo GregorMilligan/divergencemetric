@@ -25,7 +25,7 @@
     "href": "book/index.html",
     "title": "The Book",
     "section": "",
-    "text": "Draft outline\nThe book is in two parts. Part I builds the information-theoretic view of comparing distributions. Part II builds the geometric view through optimal transport, following the structure of Figalli & Glaudo, An Invitation to Optimal Transport, Wasserstein Distances, and Gradient Flows (Figalli and Glaudo 2021). Each chapter pairs with a lab and a short lecture.",
+    "text": "Draft outline\nThe book is in three parts. Part I builds the information-theoretic view of comparing distributions. Part II treats families of distributions as curved spaces. Part III builds the geometric view through optimal transport, following the structure of Figalli & Glaudo, An Invitation to Optimal Transport, Wasserstein Distances, and Gradient Flows (Figalli and Glaudo 2021). Each chapter pairs with a lab and a short lecture.",
     "crumbs": [
       "Book",
       "The Book"
@@ -43,14 +43,109 @@
     ]
   },
   {
-    "objectID": "book/index.html#part-ii-transport",
-    "href": "book/index.html#part-ii-transport",
+    "objectID": "book/index.html#part-ii-geometry",
+    "href": "book/index.html#part-ii-geometry",
     "title": "The Book",
-    "section": "Part II · Transport",
-    "text": "Part II · Transport\n\nMonge and Kantorovich. Moving mass at minimum cost.\nWasserstein distances. Geometry on the space of distributions, and why it helps when supports don’t overlap.\nComputational optimal transport. Entropic regularisation and Sinkhorn (Cuturi 2013).\nGradient flows. The JKO scheme and diffusion as a flow in Wasserstein space (Jordan et al. 1998).\nTransport in learning. Wasserstein GANs (Arjovsky et al. 2017), flow matching and diffusion models.\n\n\n\n\nCuturi, Marco. 2013. “Sinkhorn Distances: Lightspeed Computation of Optimal Transport.” Advances in Neural Information Processing Systems 26.\n\nJordan, Richard, David Kinderlehrer, and Felix Otto. 1998. “The Variational Formulation of the Fokker–Planck Equation.” SIAM Journal on Mathematical Analysis 29 (1): 1–17.\n\nArjovsky, Martin, Soumith Chintala, and Léon Bottou. 2017. “Wasserstein Generative Adversarial Networks.” Proceedings of the 34th International Conference on Machine Learning, PMLR, vol. 70: 214–23.",
+    "section": "Part II · Geometry",
+    "text": "Part II · Geometry\n\nRiemannian basics. Manifolds, tangent spaces, the Riemannian gradient, and distributions as a manifold. → Chapter\nFisher information and natural gradient. KL zoomed in, the Fisher metric, and natural gradient descent. → Draft",
     "crumbs": [
       "Book",
       "The Book"
+    ]
+  },
+  {
+    "objectID": "book/index.html#part-iii-transport",
+    "href": "book/index.html#part-iii-transport",
+    "title": "The Book",
+    "section": "Part III · Transport",
+    "text": "Part III · Transport\n\nMonge and Kantorovich. Moving mass at minimum cost.\nWasserstein distances. Geometry on the space of distributions, and why it helps when supports don’t overlap.\nComputational optimal transport. Entropic regularisation and Sinkhorn (Cuturi 2013).\nGradient flows. The JKO scheme and diffusion as a flow in Wasserstein space (Jordan et al. 1998).\nTransport in learning. Wasserstein GANs (Arjovsky et al. 2017), flow matching and diffusion models.\n\n\n\n\nCuturi, Marco. 2013. “Sinkhorn Distances: Lightspeed Computation of Optimal Transport.” Advances in Neural Information Processing Systems 26.\n\nJordan, Richard, David Kinderlehrer, and Felix Otto. 1998. “The Variational Formulation of the Fokker–Planck Equation.” SIAM Journal on Mathematical Analysis 29 (1): 1–17.\n\nArjovsky, Martin, Soumith Chintala, and Léon Bottou. 2017. “Wasserstein Generative Adversarial Networks.” Proceedings of the 34th International Conference on Machine Learning, PMLR, vol. 70: 214–23.",
+    "crumbs": [
+      "Book",
+      "The Book"
+    ]
+  },
+  {
+    "objectID": "book/03-fisher-natural-gradient.html",
+    "href": "book/03-fisher-natural-gradient.html",
+    "title": "Fisher information and natural gradient",
+    "section": "",
+    "text": "Early draft. This chapter is still being written and will change.\nimport { bellShift, klAsymmetry, sensitivity, race } from \"../assets/interactive.js\"",
+    "crumbs": [
+      "Book",
+      "Part II · Geometry",
+      "Fisher information and natural gradient"
+    ]
+  },
+  {
+    "objectID": "book/03-fisher-natural-gradient.html#where-we-are",
+    "href": "book/03-fisher-natural-gradient.html#where-we-are",
+    "title": "Fisher information and natural gradient",
+    "section": "Where we are",
+    "text": "Where we are\nIn Riemannian basics we saw that a family of distributions p_{\\theta}, described by parameters \\theta, forms a curved space. To run gradient descent on that space we need two things: tangent vectors, which say which directions we can move in, and a metric, which says how big a step is. This chapter is about the metric.\nThe question it answers is simple to state. When we change the parameters by a small amount, how much has the distribution actually changed?",
+    "crumbs": [
+      "Book",
+      "Part II · Geometry",
+      "Fisher information and natural gradient"
+    ]
+  },
+  {
+    "objectID": "book/03-fisher-natural-gradient.html#same-change-different-effect",
+    "href": "book/03-fisher-natural-gradient.html#same-change-different-effect",
+    "title": "Fisher information and natural gradient",
+    "section": "Same change, different effect",
+    "text": "Same change, different effect\nTake a bell curve with mean \\mu and width \\sigma, and move its mean from 0 to 0.5. If the curve is narrow, the old and new curves barely overlap: the distribution has changed a great deal. If the curve is wide, the two almost sit on top of each other: hardly anything has changed.\n\nInteractiveStatic\n\n\n\nbellShift(d3)\n\n\n\n\n\n\n\nThe same shift of the mean changes a narrow bell curve more than a wide one.\n\n\n\n\n\n\nMoving the mean by the same amount changes a narrow bell curve far more than a wide one.\n\n\n\n\n\nSo the size of a change in \\theta tells us very little on its own. What we care about is the size of the change in the distribution, and for that we need a way to compare two distributions.",
+    "crumbs": [
+      "Book",
+      "Part II · Geometry",
+      "Fisher information and natural gradient"
+    ]
+  },
+  {
+    "objectID": "book/03-fisher-natural-gradient.html#comparing-two-distributions-kl-divergence",
+    "href": "book/03-fisher-natural-gradient.html#comparing-two-distributions-kl-divergence",
+    "title": "Fisher information and natural gradient",
+    "section": "Comparing two distributions: KL divergence",
+    "text": "Comparing two distributions: KL divergence\nThe Kullback–Leibler divergence compares a distribution p with another distribution q. For outcomes i with probabilities p_i and q_i,\n\\mathrm{KL}(p \\,\\|\\, q) = \\sum_i p_i \\log \\frac{p_i}{q_i},\nand for densities p(x) and q(x) the sum becomes an integral, \\int p(x) \\log \\frac{p(x)}{q(x)}\\, dx. It is zero when p and q are the same, and it grows as they come apart. The term \\log \\frac{p_i}{q_i} is large when q gives a small probability to an outcome that p thinks is likely, so KL is especially sensitive to relative changes in probability.\nKL is not symmetric: \\mathrm{KL}(p\\,\\|\\,q) and \\mathrm{KL}(q\\,\\|\\,p) are usually different. This matters in practice. Suppose the data p has two bumps and we try to fit a single bell curve q to it. Minimising \\mathrm{KL}(p\\,\\|\\,q) forces q to put probability wherever p does, so it spreads out over both bumps. Minimising \\mathrm{KL}(q\\,\\|\\,p) punishes q for putting probability where p has none, so it settles on one bump.\n\nInteractiveStatic\n\n\n\nklAsymmetry(d3)\n\n\n\n\n\n\n\nMinimising \\mathrm{KL}(p\\,\\|\\,q) covers both bumps, while minimising \\mathrm{KL}(q\\,\\|\\,p) settles on one.\n\n\n\n\n\n\nFitting one bell curve to two bumps: minimising \\mathrm{KL}(p\\,\\|\\,q) spreads over both bumps, while minimising \\mathrm{KL}(q\\,\\|\\,p) picks one.",
+    "crumbs": [
+      "Book",
+      "Part II · Geometry",
+      "Fisher information and natural gradient"
+    ]
+  },
+  {
+    "objectID": "book/03-fisher-natural-gradient.html#fisher-information-kl-zoomed-in",
+    "href": "book/03-fisher-natural-gradient.html#fisher-information-kl-zoomed-in",
+    "title": "Fisher information and natural gradient",
+    "section": "Fisher information: KL zoomed in",
+    "text": "Fisher information: KL zoomed in\nNow return to the question of small steps. If we change \\theta by a small amount \\delta, the KL divergence between the old and new distributions is approximately\n\\mathrm{KL}\\big(p_{\\theta} \\,\\|\\, p_{\\theta+\\delta}\\big) \\approx \\tfrac{1}{2}\\, \\delta^{\\top} g(\\theta)\\, \\delta,\nwhere g(\\theta) is the Fisher information. With one parameter this reads \\tfrac12 g(\\theta)\\,\\delta^2, so g(\\theta) is simply a sensitivity reading: how much the distribution changes, per small change in \\theta, at the current value of \\theta. With several parameters g(\\theta) is a matrix, the Fisher information matrix, and it defines the Fisher metric on the space of distributions.\nFor the bell curve, the Fisher information for the mean is 1/\\sigma^2. A narrow curve has a large g and is sensitive; a wide curve has a small g and is less sensitive, exactly as in the first figure.\nFor a second example, take the two-flip model from the previous chapter: flip a coin twice, where \\theta is the probability of heads, and count the heads. Its Fisher information is\ng(\\theta) = \\frac{2}{\\theta(1-\\theta)}.\nThis is large near \\theta = 0 and \\theta = 1 and smallest at \\theta = 0.5. Near the edges, a small change in \\theta makes a rare outcome several times more likely, which KL counts as a big change.\n\nInteractiveStatic\n\n\n\nsensitivity(d3)\n\n\n\n\n\n\n\nThe two-flip model is more sensitive to \\theta near the edges and less sensitive in the middle.\n\n\n\n\n\n\nFor the two-flip model, the distribution is most sensitive to \\theta near the edges and least sensitive in the middle.",
+    "crumbs": [
+      "Book",
+      "Part II · Geometry",
+      "Fisher information and natural gradient"
+    ]
+  },
+  {
+    "objectID": "book/03-fisher-natural-gradient.html#natural-gradient-descent",
+    "href": "book/03-fisher-natural-gradient.html#natural-gradient-descent",
+    "title": "Fisher information and natural gradient",
+    "section": "Natural gradient descent",
+    "text": "Natural gradient descent\nOrdinary gradient descent updates the parameters by\n\\theta_{\\text{new}} = \\theta - \\eta\\, \\nabla_{\\theta} L,\nwhere L is the loss and \\eta is the step size. It uses the same \\eta everywhere, so it ignores how sensitive the distribution is. Natural gradient descent divides by the sensitivity:\n\\theta_{\\text{new}} = \\theta - \\eta\\, g(\\theta)^{-1} \\nabla_{\\theta} L.\nIt takes small steps in \\theta where the distribution is sensitive and larger ones where it is not, so that each step changes the distribution by a sensible amount. Put another way, it is the steepest way downhill when step size is measured in KL rather than in \\theta.\nThe two-flip model shows the difference clearly. Suppose the data were generated with \\theta = 0.9, and the loss L measures how badly p_{\\theta} fits it. Working it out, the ordinary update is\n\\theta_{\\text{new}} = \\theta - \\eta\\, \\frac{2(\\theta - 0.9)}{\\theta(1-\\theta)},\nand dividing by g(\\theta) gives the natural update\n\\theta_{\\text{new}} = \\theta - \\eta\\, (\\theta - 0.9).\nThe ordinary update has \\theta(1-\\theta) on the bottom, which is tiny near the edges. Starting at \\theta = 0.03, it either takes an enormous first step that leaves the valid range, or, with a smaller \\eta, crawls. The natural update just moves a fixed fraction of the way towards 0.9 each time.\n\nInteractiveStatic\n\n\n\nrace(d3)\n\n\n\n\n\n\n\nGradient descent either leaves the valid range or crawls, while natural gradient moves steadily to the best value.\n\n\n\n\n\n\nStarting from \\theta = 0.03, ordinary gradient descent either leaves the valid range or crawls, while natural gradient moves steadily to the best value.",
+    "crumbs": [
+      "Book",
+      "Part II · Geometry",
+      "Fisher information and natural gradient"
+    ]
+  },
+  {
+    "objectID": "book/03-fisher-natural-gradient.html#looking-ahead",
+    "href": "book/03-fisher-natural-gradient.html#looking-ahead",
+    "title": "Fisher information and natural gradient",
+    "section": "Looking ahead",
+    "text": "Looking ahead\nOn the sphere, the gradient had to be projected so that our steps respected the shape of the space. Here, g(\\theta)^{-1} plays the same role: it reshapes the ordinary gradient so that steps respect the shape of the space of distributions, as measured by KL. Other ways of measuring distance between distributions, such as the Wasserstein distance, lead to other geometries and other gradient flows.",
+    "crumbs": [
+      "Book",
+      "Part II · Geometry",
+      "Fisher information and natural gradient"
     ]
   },
   {
@@ -61,51 +156,147 @@
     "text": "Each chapter will have a short lecture, animated with Manim in the same palette as the book. The source for every scene is in the manim/ folder of the repository.\n\n\n\n\n\n\nThe first lecture, What is a divergence?, is coming in step 3."
   },
   {
+    "objectID": "book/02-riemannian-basics.html",
+    "href": "book/02-riemannian-basics.html",
+    "title": "Riemannian basics",
+    "section": "",
+    "text": "import { circleSplit, circleStep, simplexMoves, modelCurve } from \"../assets/interactive.js\"",
+    "crumbs": [
+      "Book",
+      "Part II · Geometry",
+      "Riemannian basics"
+    ]
+  },
+  {
+    "objectID": "book/02-riemannian-basics.html#manifolds-and-the-space-around-them",
+    "href": "book/02-riemannian-basics.html#manifolds-and-the-space-around-them",
+    "title": "Riemannian basics",
+    "section": "Manifolds and the space around them",
+    "text": "Manifolds and the space around them\nPicture a sphere. Its surface is our first example of a manifold, and we will call it M. The surface is curved, but it has no thickness.\nThe sphere does not float on its own. It sits inside ordinary three-dimensional space, which we call the ambient space. In general, a manifold M of dimension d sits inside a larger space \\mathbb{R}^D, and we write\nM^d \\subseteq \\mathbb{R}^D, \\qquad d &lt; D.\nHere d counts the directions you can move in while staying on M, and D counts the directions available in the surrounding space. For the sphere, d = 2 and D = 3. The simplest picture to keep in mind is a circle drawn in the plane, where d = 1 and D = 2.\n\n\n\nThe circle M is a one-dimensional manifold in \\mathbb{R}^2, with tangent space T_pM at p.\n\n\nWhat makes M a manifold at all is what happens when you zoom in. Take a small patch U \\subseteq M around any point. Up close, it looks just like flat \\mathbb{R}^d, in the same way that a field looks flat even though the Earth is round. The map that flattens the patch out is called a chart, written \\varphi : U \\to \\mathbb{R}^d.\nThe sphere is also compact, meaning it is closed and bounded, but this is not part of the definition of a manifold. Flat \\mathbb{R}^d is itself a manifold, and it is not compact.",
+    "crumbs": [
+      "Book",
+      "Part II · Geometry",
+      "Riemannian basics"
+    ]
+  },
+  {
+    "objectID": "book/02-riemannian-basics.html#embedded-submanifolds",
+    "href": "book/02-riemannian-basics.html#embedded-submanifolds",
+    "title": "Riemannian basics",
+    "section": "Embedded submanifolds",
+    "text": "Embedded submanifolds\nA chart describes a small piece of M. Sometimes, though, we want to talk about a whole lower-dimensional manifold S sitting smoothly inside a bigger space N, with \\dim S &lt; \\dim N. Such an S is called an embedded submanifold of N. Usually N = \\mathbb{R}^n.\nThe sphere S^2 is an embedded submanifold of \\mathbb{R}^3. The equator S^1 is, in turn, an embedded submanifold of S^2. Neither is a zoomed-in patch. Each is a complete curved object that lives inside something bigger.\n\n\n\nThe equator S^1 sits inside the sphere S^2, which sits inside \\mathbb{R}^3, while a chart \\varphi flattens only a small piece U of the sphere.",
+    "crumbs": [
+      "Book",
+      "Part II · Geometry",
+      "Riemannian basics"
+    ]
+  },
+  {
+    "objectID": "book/02-riemannian-basics.html#tangent-spaces-from-curves-and-velocities",
+    "href": "book/02-riemannian-basics.html#tangent-spaces-from-curves-and-velocities",
+    "title": "Riemannian basics",
+    "section": "Tangent spaces, from curves and velocities",
+    "text": "Tangent spaces, from curves and velocities\nAt every point p of M we can attach a flat plane that just touches the surface there. This is the tangent space at p, written T_{p}M. Move to a different point q and you get a different plane, T_{q}M. Taken together, the whole family of tangent spaces, one for each point, is called the tangent bundle, TM.\nThe cleanest way to see what lives in T_{p}M is to follow a path. Let \\gamma be a curve that stays inside M, and let \\gamma(t) be where you are at time t. Saying \\gamma(0) = p means you are at p at time 0. Think of \\gamma(t) as an ant walking on the sphere. Its velocity at the moment it passes through p is the derivative\n\\gamma'(0) = \\lim_{h \\to 0} \\frac{\\gamma(h) - \\gamma(0)}{h}.\nThis velocity is an arrow that points along M, never into or out of it.\n\n\n\nA curve \\gamma through p and its velocity \\gamma'(0).\n\n\nNow imagine every possible curve through p: the ant heading north, east, south-west, fast or slow. Each one gives a velocity arrow at p, and together these arrows fill out a flat plane. That plane is exactly T_{p}M.\n\n\n\nThe velocities of curves through p fill the tangent plane T_pM.\n\n\n\n\n\n\n\n\nNoteDefinition\n\n\n\nThe tangent space T_{p}M is the set of velocities \\gamma'(0) of all smooth curves \\gamma in M with \\gamma(0) = p.\n\n\nThis gives us a precise way to talk about movement. The points stay on M, and the moves we make from a point are constrained to its tangent space.",
+    "crumbs": [
+      "Book",
+      "Part II · Geometry",
+      "Riemannian basics"
+    ]
+  },
+  {
+    "objectID": "book/02-riemannian-basics.html#why-we-need-tangent-vectors",
+    "href": "book/02-riemannian-basics.html#why-we-need-tangent-vectors",
+    "title": "Riemannian basics",
+    "section": "Why we need tangent vectors",
+    "text": "Why we need tangent vectors\nGradient descent means taking a small step downhill. In flat space, at a point x, the gradient \\nabla f(x) is an arrow pointing uphill, so we step the other way:\nx_{\\text{new}} = x - \\eta\\, \\nabla f(x).\nHere \\eta is the step size. Notice that the gradient is an arrow, the same kind of object as a velocity.\nOn a curved space, not every arrow is allowed. Suppose your answer must stay on the sphere. The ordinary gradient may point partly off the sphere, and if you follow it you leave the set of valid answers. The tangent space tells us which arrows are allowed. T_{p}M holds exactly the directions you can move in while staying on M, because they are the velocities of curves on M.\nThe direction that is not in the tangent space is the normal direction. It is perpendicular to the surface, and on the sphere it points straight out from the centre through p.",
+    "crumbs": [
+      "Book",
+      "Part II · Geometry",
+      "Riemannian basics"
+    ]
+  },
+  {
+    "objectID": "book/02-riemannian-basics.html#the-riemannian-gradient",
+    "href": "book/02-riemannian-basics.html#the-riemannian-gradient",
+    "title": "Riemannian basics",
+    "section": "The Riemannian gradient",
+    "text": "The Riemannian gradient\nOn a manifold, the gradient we use must itself be a tangent vector, \\operatorname{grad} f(p) \\in T_{p}M. This is the Riemannian gradient. When M is embedded in \\mathbb{R}^D, we find it by taking the ordinary gradient and projecting it onto T_{p}M, which removes the part that is not in the tangent space. On the unit sphere the split is\n\\nabla f(p) = \\underbrace{\\operatorname{grad} f(p)}_{\\text{in } T_{p}M\\text{, kept}} + \\underbrace{\\big(p \\cdot \\nabla f(p)\\big)\\, p}_{\\text{not in } T_{p}M\\text{, removed}}\nHere p \\cdot \\nabla f(p) is the dot product, which measures how much of the gradient points along the outward direction p.\n\nInteractiveStatic\n\n\n\ncircleSplit(d3)\n\n\n\n\n\n\n\nThe gradient at p splits into a part in T_pM, which is kept, and a normal part, which is removed.\n\n\n\n\n\n\nA normal step leaves the sphere, a tangent step stays on it after a retraction, and the gradient splits into a part in the tangent space, which is kept, and a part not in the tangent space, which is removed.\n\n\n\n\n\nThe gradient gives both the direction to move and how steep the slope is. How far we actually move is set by the step size \\eta.\nThere is one more detail. The tangent space keeps us on the manifold only to first order. A straight step along the tangent plane drifts very slightly off a curved surface, so after each step we nudge the point back on. This nudge is called a retraction. On the sphere it is as simple as rescaling to length 1:\n\\text{step:}\\quad y = x - \\eta\\,\\operatorname{grad} f(x), \\qquad \\text{retract:}\\quad x_{\\text{new}} = \\frac{y}{\\|y\\|}.\n\nInteractiveStatic\n\n\n\ncircleStep(d3)\n\n\n\n\n\n\n\nA step along T_pM leaves the circle, and the retraction y \\mapsto y/\\|y\\| brings it back.\n\n\n\n\n\n\nA Riemannian gradient step on the circle, followed by the retraction y \\mapsto y/\\|y\\|.\n\n\n\n\n\nTo put the pieces together: the manifold is the set of valid answers, the tangent space is the set of moves that keep you valid, and the gradient projected onto the tangent space is the best valid move. The step size sets how far to go, and the retraction tidies up afterwards.",
+    "crumbs": [
+      "Book",
+      "Part II · Geometry",
+      "Riemannian basics"
+    ]
+  },
+  {
+    "objectID": "book/02-riemannian-basics.html#distributions-as-a-manifold",
+    "href": "book/02-riemannian-basics.html#distributions-as-a-manifold",
+    "title": "Riemannian basics",
+    "section": "Distributions as a manifold",
+    "text": "Distributions as a manifold\nSo far the valid answers have been points on a sphere. The same picture applies when the valid answers are probability distributions.\nTake an experiment with three possible outcomes, such as a spinner with three coloured sections. A probability distribution over these outcomes is a list of three numbers,\np = (p_1, p_2, p_3),\nwhere p_i is the probability of outcome i. For example, p = (0.5, 0.3, 0.2) says that outcome 1 happens half the time, outcome 2 happens 30% of the time and outcome 3 happens 20% of the time. To be a valid distribution, the numbers must follow two rules: each p_i \\ge 0, and they must add up to 1, so p_1 + p_2 + p_3 = 1. Here 0.5 + 0.3 + 0.2 = 1, so this p is valid.\nPanel (a) of the figure below draws this distribution as a bar chart. The key step is to read the same three numbers as the coordinates of a single point in \\mathbb{R}^3, with p_1, p_2 and p_3 as the three axes. Every distribution becomes one point.\nPanel (b) shows where all the valid points end up. The rule p_1 + p_2 + p_3 = 1 picks out a flat sheet, and the rule p_i \\ge 0 cuts that sheet down to a triangle. Its corners are the most extreme distributions: (1, 0, 0) means outcome 1 always happens, and similarly for the other two. Points near the middle spread the probability more evenly. This triangle is called the probability simplex, and it plays the role that the sphere played earlier: it is the set of valid answers.\nPanel (c) asks which moves from p give another valid distribution, meaning three numbers that are still at least 0 and still add up to 1. In the picture, that means staying on the triangle. A move adds a small change v = (v_1, v_2, v_3) to each probability. Take v = (+0.2, -0.1, -0.1). The new point is\np + v = (0.7, 0.2, 0.1), \\qquad 0.7 + 0.2 + 0.1 = 1,\nso we are still on the triangle. Now take v = (+0.2, 0, 0). The new point is\np + v = (0.7, 0.3, 0.2), \\qquad 0.7 + 0.3 + 0.2 = 1.2,\nwhich is no longer a distribution. The difference is that the first change adds up to zero, 0.2 - 0.1 - 0.1 = 0, while the second adds up to 0.2. Writing M for the simplex, the tangent space at p is the set of changes whose entries sum to zero:\nT_{p}M = \\{\\, v \\in \\mathbb{R}^3 : v_1 + v_2 + v_3 = 0 \\,\\}.\nThese are the moves in the tangent space. A change that does not sum to zero is not in the tangent space, and it pushes us off the triangle, just as a normal step pushed us off the sphere.\n\nInteractiveStatic\n\n\n\nsimplexMoves(d3)\n\n\n\n\n\n\n\nA change v keeps p on the triangle only when its entries sum to zero.\n\n\n\n\n\n\nA distribution over three outcomes is a point on a triangle in \\mathbb{R}^3, and only changes that sum to zero keep it on the triangle.\n\n\n\n\n\nIn practice we rarely roam the whole triangle. A model has parameters \\theta, and each value of \\theta gives one distribution p_{\\theta}. As \\theta changes, p_{\\theta} moves, so the model can only reach some of the distributions.\nHere is a concrete model. Flip a coin twice, where \\theta is the probability of heads, and count the heads. Take outcome 1 to be two heads, outcome 2 to be one head and outcome 3 to be no heads. Then\np_{\\theta} = \\big(\\theta^2,\\ 2\\theta(1-\\theta),\\ (1-\\theta)^2\\big).\nAt \\theta = 0.5, a fair coin, this gives p_{\\theta} = (0.25, 0.5, 0.25). At \\theta = 1 the coin always lands heads, so p_{\\theta} = (1, 0, 0), and at \\theta = 0 it gives (0, 0, 1). As \\theta runs from 0 to 1, p_{\\theta} traces a curve across the triangle. That curve is the set of distributions this model can reach, and it bends. This is what we mean when we say that a family of distributions is itself a curved space.\n\nInteractiveStatic\n\n\n\nmodelCurve(d3)\n\n\n\n\n\n\n\nAs \\theta runs from 0 to 1, p_\\theta traces a curve across the triangle, and its velocity is a tangent vector.\n\n\n\n\n\n\nAs \\theta runs from 0 to 1, the two-flip model p_{\\theta} traces a curve across the triangle, and its velocity at \\theta = 0.5 is a tangent vector.\n\n\n\n\n\nThe ideas from the sphere now carry over. Changing \\theta a little moves p_{\\theta} along the curve, and its velocity is a tangent vector:\n\\frac{d p_{\\theta}}{d\\theta} = \\big(2\\theta,\\ 2 - 4\\theta,\\ 2\\theta - 2\\big).\nIts entries add up to 2\\theta + 2 - 4\\theta + 2\\theta - 2 = 0, so it is a valid direction, just like the green move in panel (c). At \\theta = 0.5 it is (1, 0, -1). To do gradient descent on a family like this, we need two things:\n\ntangent vectors, which are the directions in which we can change the distribution;\na metric, which says how big a step is.\n\nWe now have the tangent vectors. The metric is a bigger story: the natural ruler for distributions comes from the KL divergence and is called the Fisher metric, and using it turns gradient descent into natural gradient descent. That story has its own chapter, Fisher information and natural gradient.",
+    "crumbs": [
+      "Book",
+      "Part II · Geometry",
+      "Riemannian basics"
+    ]
+  },
+  {
+    "objectID": "book/02-riemannian-basics.html#looking-ahead",
+    "href": "book/02-riemannian-basics.html#looking-ahead",
+    "title": "Riemannian basics",
+    "section": "Looking ahead",
+    "text": "Looking ahead\nTwo ideas grow out of this chapter. The first is distance. The Riemannian distance between two points is the length of the shortest curve between them, a geodesic:\nd(p, q) = \\inf_{\\gamma} L(\\gamma),\nwhere L(\\gamma) here is the length of the curve \\gamma joining p to q.\nThe second is gradient flow, which is gradient descent with infinitely small steps. Measuring those steps with the Wasserstein metric gives Wasserstein gradient flows, as in Figalli and Glaudo.",
+    "crumbs": [
+      "Book",
+      "Part II · Geometry",
+      "Riemannian basics"
+    ]
+  },
+  {
     "objectID": "book/01-what-is-a-divergence.html",
     "href": "book/01-what-is-a-divergence.html",
-    "title": "1 · What is a divergence?",
+    "title": "What is a divergence?",
     "section": "",
     "text": "Placeholder chapter. This page has the structure and one working figure. The text will be written in step 3.",
     "crumbs": [
       "Book",
       "Part I · Information",
-      "1 · What is a divergence?"
+      "What is a divergence?"
     ]
   },
   {
     "objectID": "book/01-what-is-a-divergence.html#why-compare-distributions",
     "href": "book/01-what-is-a-divergence.html#why-compare-distributions",
-    "title": "1 · What is a divergence?",
+    "title": "What is a divergence?",
     "section": "Why compare distributions?",
     "text": "Why compare distributions?\nMost of machine learning involves comparing a model distribution q with a data distribution p. A divergence D(p \\,\\|\\, q) measures how different they are, with\n\nD(p \\,\\|\\, q) \\ge 0, \\qquad D(p \\,\\|\\, q) = 0 \\iff p = q .\n\nUnlike a metric, a divergence need not be symmetric or satisfy the triangle inequality.",
     "crumbs": [
       "Book",
       "Part I · Information",
-      "1 · What is a divergence?"
+      "What is a divergence?"
     ]
   },
   {
     "objectID": "book/01-what-is-a-divergence.html#a-first-picture",
     "href": "book/01-what-is-a-divergence.html#a-first-picture",
-    "title": "1 · What is a divergence?",
+    "title": "What is a divergence?",
     "section": "A first picture",
     "text": "A first picture\n\n\n\n\n\n\n\n\nFigure 1: Two Gaussians and the pointwise integrand of KL(p ‖ q).",
     "crumbs": [
       "Book",
       "Part I · Information",
-      "1 · What is a divergence?"
+      "What is a divergence?"
     ]
   },
   {
     "objectID": "book/01-what-is-a-divergence.html#whats-coming-in-this-chapter",
     "href": "book/01-what-is-a-divergence.html#whats-coming-in-this-chapter",
-    "title": "1 · What is a divergence?",
+    "title": "What is a divergence?",
     "section": "What’s coming in this chapter",
     "text": "What’s coming in this chapter\n\nDistances versus divergences\nA tour of KL, Jensen–Shannon, total variation and Wasserstein on the same pair of distributions\nWhich one to use, and when",
     "crumbs": [
       "Book",
       "Part I · Information",
-      "1 · What is a divergence?"
+      "What is a divergence?"
     ]
   },
   {
