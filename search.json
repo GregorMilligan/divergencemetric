@@ -23,45 +23,67 @@
   {
     "objectID": "book/index.html",
     "href": "book/index.html",
-    "title": "The Book",
+    "title": "A Wander Through Divergence Metrics",
     "section": "",
-    "text": "Draft outline\nThe book is in three parts. Part I builds the information-theoretic view of comparing distributions. Part II treats families of distributions as curved spaces. Part III builds the geometric view through optimal transport, following the structure of Figalli & Glaudo, An Invitation to Optimal Transport, Wasserstein Distances, and Gradient Flows (Figalli and Glaudo 2021). Each chapter pairs with a lab and a short lecture.",
+    "text": "Map of the book\nThe book has four parts and an appendix. Arrows show the reading order within each part, and coloured lines show where ideas from one part reappear in another.",
     "crumbs": [
       "Book",
-      "The Book"
+      "A Wander Through Divergence Metrics"
     ]
   },
   {
-    "objectID": "book/index.html#part-i-information",
-    "href": "book/index.html#part-i-information",
-    "title": "The Book",
-    "section": "Part I · Information",
-    "text": "Part I · Information\n\nWhat is a divergence? Comparing distributions, and what a “distance” should and should not do. → Chapter 1\nEntropy and information. Shannon entropy, cross-entropy, mutual information (Shannon 1948).\nKullback–Leibler divergence. Definition, asymmetry, forward vs. reverse KL, and maximum likelihood (Kullback and Leibler 1951).\nThe f-divergence family. Jensen–Shannon, total variation, Hellinger, χ² (Csiszár 1967).\nDivergences in learning. Variational inference, GANs and f-GANs, distillation.\n\n\nShannon, Claude E. 1948. “A Mathematical Theory of Communication.” Bell System Technical Journal 27 (3): 379–423.\n\nKullback, Solomon, and Richard A. Leibler. 1951. “On Information and Sufficiency.” The Annals of Mathematical Statistics 22 (1): 79–86.\n\nCsiszár, Imre. 1967. “Information-Type Measures of Difference of Probability Distributions and Indirect Observations.” Studia Scientiarum Mathematicarum Hungarica 2: 299–318.",
+    "objectID": "book/index.html#part-i-foundations",
+    "href": "book/index.html#part-i-foundations",
+    "title": "A Wander Through Divergence Metrics",
+    "section": "Part I · Foundations",
+    "text": "Part I · Foundations\n\nWhat is a probability distribution? A dice example, then distributions from text, image and survey data.\nMeasuring difference. Metrics vs divergences, the triangle inequality, and their uses in machine learning.",
     "crumbs": [
       "Book",
-      "The Book"
+      "A Wander Through Divergence Metrics"
     ]
   },
   {
-    "objectID": "book/index.html#part-ii-geometry",
-    "href": "book/index.html#part-ii-geometry",
-    "title": "The Book",
-    "section": "Part II · Geometry",
-    "text": "Part II · Geometry\n\nRiemannian basics. Manifolds, tangent spaces, the Riemannian gradient, and distributions as a manifold. → Chapter\nFisher information and natural gradient. KL zoomed in, the Fisher metric, and natural gradient descent. → Draft",
+    "objectID": "book/index.html#part-ii-information",
+    "href": "book/index.html#part-ii-information",
+    "title": "A Wander Through Divergence Metrics",
+    "section": "Part II · Information",
+    "text": "Part II · Information\n\nShannon entropy\nInformation and surprise\nKL divergence\nCross-entropy and maximum likelihood. Why minimising KL is the same as minimising the cross-entropy loss.\nJensen–Shannon divergence\nf-divergences. KL, Jensen–Shannon, total variation, Hellinger and χ² from one formula.\nMutual information. KL applied to dependence between variables, with feature selection and InfoNCE.",
     "crumbs": [
       "Book",
-      "The Book"
+      "A Wander Through Divergence Metrics"
     ]
   },
   {
-    "objectID": "book/index.html#part-iii-transport",
-    "href": "book/index.html#part-iii-transport",
-    "title": "The Book",
-    "section": "Part III · Transport",
-    "text": "Part III · Transport\n\nMonge and Kantorovich. Moving mass at minimum cost.\nWasserstein distances. Geometry on the space of distributions, and why it helps when supports don’t overlap.\nComputational optimal transport. Entropic regularisation and Sinkhorn (Cuturi 2013).\nGradient flows. The JKO scheme and diffusion as a flow in Wasserstein space (Jordan et al. 1998).\nTransport in learning. Wasserstein GANs (Arjovsky et al. 2017), flow matching and diffusion models.\n\n\n\n\nCuturi, Marco. 2013. “Sinkhorn Distances: Lightspeed Computation of Optimal Transport.” Advances in Neural Information Processing Systems 26.\n\nJordan, Richard, David Kinderlehrer, and Felix Otto. 1998. “The Variational Formulation of the Fokker–Planck Equation.” SIAM Journal on Mathematical Analysis 29 (1): 1–17.\n\nArjovsky, Martin, Soumith Chintala, and Léon Bottou. 2017. “Wasserstein Generative Adversarial Networks.” Proceedings of the 34th International Conference on Machine Learning, PMLR, vol. 70: 214–23.",
+    "objectID": "book/index.html#part-iii-transport-and-geometry",
+    "href": "book/index.html#part-iii-transport-and-geometry",
+    "title": "A Wander Through Divergence Metrics",
+    "section": "Part III · Transport and geometry",
+    "text": "Part III · Transport and geometry\n\nOptimal transport foundations\nWasserstein distance\nComputing optimal transport. Sinkhorn’s algorithm and sliced Wasserstein.\nKernel distances and MMD\nRiemannian basics\nFisher information and natural gradient (draft)\nWasserstein gradient flows. Gradient flows on the space of distributions, the core of Figalli and Glaudo (2021).\n\n\nFigalli, Alessio, and Federico Glaudo. 2021. An Invitation to Optimal Transport, Wasserstein Distances, and Gradient Flows. EMS Textbooks in Mathematics. EMS Press.",
     "crumbs": [
       "Book",
-      "The Book"
+      "A Wander Through Divergence Metrics"
+    ]
+  },
+  {
+    "objectID": "book/index.html#part-iv-practice",
+    "href": "book/index.html#part-iv-practice",
+    "title": "A Wander Through Divergence Metrics",
+    "section": "Part IV · Practice",
+    "text": "Part IV · Practice\n\nEstimating divergences from data. Histogram, kernel and nearest-neighbour estimators, and their pitfalls.\nApplications. GANs, drift detection, fairness and evaluation.",
+    "crumbs": [
+      "Book",
+      "A Wander Through Divergence Metrics"
+    ]
+  },
+  {
+    "objectID": "book/index.html#appendix",
+    "href": "book/index.html#appendix",
+    "title": "A Wander Through Divergence Metrics",
+    "section": "Appendix",
+    "text": "Appendix\nA. Measure theory. Borel sets, pushforwards and absolute continuity (P \\ll Q).",
+    "crumbs": [
+      "Book",
+      "A Wander Through Divergence Metrics"
     ]
   },
   {

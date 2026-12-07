@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>The Book – Divergence Metric</title>
+<title>A Wander Through Divergence Metrics – Divergence Metric</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -66,7 +66,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-022cfce2463cd46b6959114c13689996.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6e5777f4f02924642e9c13c1852f87dd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -96,10 +96,53 @@ div.csl-indent {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
-<body class="nav-sidebar docked nav-fixed slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -153,95 +196,25 @@ div.csl-indent {
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav" aria-label="Toolbar">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../book/index.html">The Book</a></li></ol></nav>
-        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-        </a>
-    </div>
-  </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../book/index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">The Book</span></a>
-  </div>
-</li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Part I · Information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../book/01-what-is-a-divergence.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">What is a divergence?</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Part II · Geometry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../book/02-riemannian-basics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Riemannian basics</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../book/03-fisher-natural-gradient.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Fisher information and natural gradient</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">Part III · Transport</span></span>
-  </li>
-    </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#part-i-information" id="toc-part-i-information" class="nav-link active" data-scroll-target="#part-i-information">Part I · Information</a></li>
-  <li><a href="#part-ii-geometry" id="toc-part-ii-geometry" class="nav-link" data-scroll-target="#part-ii-geometry">Part II · Geometry</a></li>
-  <li><a href="#part-iii-transport" id="toc-part-iii-transport" class="nav-link" data-scroll-target="#part-iii-transport">Part III · Transport</a></li>
-  </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/GregorMilligan/divergencemetric/edit/main/book/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/GregorMilligan/divergencemetric/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+<main class="content page-columns page-full column-page-left" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">The Book</h1>
-<p class="subtitle lead">Divergences and optimal transport for machine learning</p>
+<h1 class="title">A Wander Through Divergence Metrics</h1>
+<p class="subtitle lead">How the book fits together</p>
 </div>
 
 
 
-<div class="quarto-title-meta">
+<div class="quarto-title-meta column-page-left">
 
     
   
@@ -254,52 +227,131 @@ div.csl-indent {
 
 
 <div class="eyebrow">
-<p>Draft outline</p>
+<p>Map of the book</p>
 </div>
-<p>The book is in three parts. Part I builds the information-theoretic view of comparing distributions. Part II treats families of distributions as curved spaces. Part III builds the geometric view through optimal transport, following the structure of Figalli &amp; Glaudo, <em>An Invitation to Optimal Transport, Wasserstein Distances, and Gradient Flows</em> <span class="citation" data-cites="figalli2021invitation">(<a href="#ref-figalli2021invitation" role="doc-biblioref">Figalli and Glaudo 2021</a>)</span>. Each chapter pairs with a lab and a short lecture.</p>
-<div class="no-row-height column-margin column-container"><div id="ref-figalli2021invitation" class="csl-entry" role="listitem">
-Figalli, Alessio, and Federico Glaudo. 2021. <em>An Invitation to Optimal Transport, Wasserstein Distances, and Gradient Flows</em>. EMS Textbooks in Mathematics. EMS Press.
-</div></div><section id="part-i-information" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="part-i-information">Part I · Information</h2>
+<p>The book has four parts and an appendix. Arrows show the reading order within each part, and coloured lines show where ideas from one part reappear in another.</p>
+<div class="dm-bookmap-wrap">
+<svg class="dm-bookmap" viewbox="0 0 1180 752" role="img" aria-labelledby="bm-title">
+<title id="bm-title">Map of the book: four parts, the reading path through each, and three links between parts</title>
+<defs>
+<marker id="bm-ink" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#857C69"></path></marker>
+<marker id="bm-g" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3E7C6B"></path></marker>
+<marker id="bm-r" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C0583A"></path></marker>
+<marker id="bm-p" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7A4E8C"></path></marker>
+</defs>
+<text x="5.0" y="26" class="bm-eyebrow">Part I</text>
+<text x="5.0" y="58" class="bm-part">Foundations</text>
+<line x1="5.0" x2="33.0" y1="33" y2="33" stroke="#E5B94E" stroke-width="2"></line>
+<line x1="261.0" y1="22" x2="301.0" y2="22" stroke="#857C69" stroke-width="1.5" marker-end="url(#bm-ink)"></line>
+<text x="313.0" y="26" class="bm-eyebrow">Part II</text>
+<text x="313.0" y="58" class="bm-part">Information</text>
+<line x1="313.0" x2="341.0" y1="33" y2="33" stroke="#E5B94E" stroke-width="2"></line>
+<line x1="569.0" y1="22" x2="609.0" y2="22" stroke="#857C69" stroke-width="1.5" marker-end="url(#bm-ink)"></line>
+<text x="621.0" y="26" class="bm-eyebrow">Part III</text>
+<text x="621.0" y="58" class="bm-part">Transport and geometry</text>
+<line x1="621.0" x2="649.0" y1="33" y2="33" stroke="#E5B94E" stroke-width="2"></line>
+<line x1="877.0" y1="22" x2="917.0" y2="22" stroke="#857C69" stroke-width="1.5" marker-end="url(#bm-ink)"></line>
+<text x="929.0" y="26" class="bm-eyebrow">Part IV</text>
+<text x="929.0" y="58" class="bm-part">Practice</text>
+<line x1="929.0" x2="957.0" y1="33" y2="33" stroke="#E5B94E" stroke-width="2"></line>
+<line x1="33.0" y1="308.0" x2="33.0" y2="327.0" stroke="#857C69" stroke-width="1.5" marker-end="url(#bm-ink)"></line>
+<line x1="341.0" y1="133" x2="341.0" y2="152" stroke="#857C69" stroke-width="1.5" marker-end="url(#bm-ink)"></line>
+<line x1="341.0" y1="203" x2="341.0" y2="222" stroke="#857C69" stroke-width="1.5" marker-end="url(#bm-ink)"></line>
+<line x1="341.0" y1="273" x2="341.0" y2="292" stroke="#857C69" stroke-width="1.5" marker-end="url(#bm-ink)"></line>
+<line x1="341.0" y1="343" x2="341.0" y2="362" stroke="#857C69" stroke-width="1.5" marker-end="url(#bm-ink)"></line>
+<line x1="341.0" y1="413" x2="341.0" y2="432" stroke="#857C69" stroke-width="1.5" marker-end="url(#bm-ink)"></line>
+<line x1="341.0" y1="483" x2="341.0" y2="502" stroke="#857C69" stroke-width="1.5" marker-end="url(#bm-ink)"></line>
+<line x1="649.0" y1="133" x2="649.0" y2="152" stroke="#857C69" stroke-width="1.5" marker-end="url(#bm-ink)"></line>
+<line x1="649.0" y1="203" x2="649.0" y2="222" stroke="#857C69" stroke-width="1.5" marker-end="url(#bm-ink)"></line>
+<line x1="649.0" y1="273" x2="649.0" y2="292" stroke="#857C69" stroke-width="1.5" marker-end="url(#bm-ink)"></line>
+<line x1="649.0" y1="343" x2="649.0" y2="362" stroke="#857C69" stroke-width="1.5" marker-end="url(#bm-ink)"></line>
+<line x1="649.0" y1="413" x2="649.0" y2="432" stroke="#857C69" stroke-width="1.5" marker-end="url(#bm-ink)"></line>
+<line x1="649.0" y1="483" x2="649.0" y2="502" stroke="#857C69" stroke-width="1.5" marker-end="url(#bm-ink)"></line>
+<line x1="957.0" y1="308.0" x2="957.0" y2="327.0" stroke="#857C69" stroke-width="1.5" marker-end="url(#bm-ink)"></line>
+<text x="929.0" y="245.0" class="bm-note">builds on Parts I–III</text>
+<path d="M559.0,248.0 C591.45,248.0 585.55,458.0 618.0,458.0" fill="none" stroke="#3E7C6B" stroke-width="2.6" marker-end="url(#bm-g)"></path>
+<path d="M559.0,388.0 C591.45,388.0 585.55,178.0 618.0,178.0" fill="none" stroke="#C0583A" stroke-width="2.6" marker-end="url(#bm-r)"></path>
+<path d="M867.0,178.0 C907.0,178.0 907.0,528.0 870.0,528.0" fill="none" stroke="#7A4E8C" stroke-width="2.6" marker-end="url(#bm-p)"></path>
+<g><title>Chapter 01: Distributions (coming soon)</title><rect x="5.0" y="261.0" width="246" height="44" rx="4" fill="#FCF8EF" stroke="#E6DDC8" stroke-width="1.2" stroke-dasharray="0"></rect><text x="19.0" y="288.0" class="bm-num" fill="#857C69">01</text><text x="51.0" y="288.5" class="bm-title" fill="#4A4537">Distributions</text></g>
+<g><title>Chapter 02: Measuring difference (coming soon)</title><rect x="5.0" y="331.0" width="246" height="44" rx="4" fill="#FCF8EF" stroke="#E6DDC8" stroke-width="1.2" stroke-dasharray="0"></rect><text x="19.0" y="358.0" class="bm-num" fill="#857C69">02</text><text x="51.0" y="358.5" class="bm-title" fill="#4A4537">Measuring difference</text></g>
+<g><title>Chapter 03: Shannon entropy (coming soon)</title><rect x="313.0" y="86" width="246" height="44" rx="4" fill="#FCF8EF" stroke="#E6DDC8" stroke-width="1.2" stroke-dasharray="0"></rect><text x="327.0" y="113.0" class="bm-num" fill="#857C69">03</text><text x="359.0" y="113.5" class="bm-title" fill="#4A4537">Shannon entropy</text></g>
+<g><title>Chapter 04: Information (coming soon)</title><rect x="313.0" y="156" width="246" height="44" rx="4" fill="#FCF8EF" stroke="#E6DDC8" stroke-width="1.2" stroke-dasharray="0"></rect><text x="327.0" y="183.0" class="bm-num" fill="#857C69">04</text><text x="359.0" y="183.5" class="bm-title" fill="#4A4537">Information</text></g>
+<g><title>Chapter 05: KL divergence (coming soon)</title><rect x="313.0" y="226" width="246" height="44" rx="4" fill="#FCF8EF" stroke="#4A4537" stroke-width="1.6"></rect><text x="327.0" y="253.0" class="bm-num" fill="#857C69">05</text><text x="359.0" y="253.5" class="bm-title" fill="#1C1A14">KL divergence</text></g>
+<g><title>Chapter 06: Cross-entropy and MLE (coming soon)</title><rect x="313.0" y="296" width="246" height="44" rx="4" fill="#FCF8EF" stroke="#E6DDC8" stroke-width="1.2" stroke-dasharray="0"></rect><text x="327.0" y="323.0" class="bm-num" fill="#857C69">06</text><text x="359.0" y="323.5" class="bm-title" fill="#4A4537">Cross-entropy and MLE</text></g>
+<g><title>Chapter 07: Jensen–Shannon (coming soon)</title><rect x="313.0" y="366" width="246" height="44" rx="4" fill="#FCF8EF" stroke="#4A4537" stroke-width="1.6"></rect><text x="327.0" y="393.0" class="bm-num" fill="#857C69">07</text><text x="359.0" y="393.5" class="bm-title" fill="#1C1A14">Jensen–Shannon</text></g>
+<g><title>Chapter 08: f-divergences (coming soon)</title><rect x="313.0" y="436" width="246" height="44" rx="4" fill="#FCF8EF" stroke="#E6DDC8" stroke-width="1.2" stroke-dasharray="0"></rect><text x="327.0" y="463.0" class="bm-num" fill="#857C69">08</text><text x="359.0" y="463.5" class="bm-title" fill="#4A4537">f-divergences</text></g>
+<g><title>Chapter 09: Mutual information (coming soon)</title><rect x="313.0" y="506" width="246" height="44" rx="4" fill="#FCF8EF" stroke="#E6DDC8" stroke-width="1.2" stroke-dasharray="0"></rect><text x="327.0" y="533.0" class="bm-num" fill="#857C69">09</text><text x="359.0" y="533.5" class="bm-title" fill="#4A4537">Mutual information</text></g>
+<g><title>Chapter 10: Optimal transport (coming soon)</title><rect x="621.0" y="86" width="246" height="44" rx="4" fill="#FCF8EF" stroke="#E6DDC8" stroke-width="1.2" stroke-dasharray="0"></rect><text x="635.0" y="113.0" class="bm-num" fill="#857C69">10</text><text x="667.0" y="113.5" class="bm-title" fill="#4A4537">Optimal transport</text></g>
+<g><title>Chapter 11: Wasserstein distance (coming soon)</title><rect x="621.0" y="156" width="246" height="44" rx="4" fill="#FCF8EF" stroke="#4A4537" stroke-width="1.6"></rect><text x="635.0" y="183.0" class="bm-num" fill="#857C69">11</text><text x="667.0" y="183.5" class="bm-title" fill="#1C1A14">Wasserstein distance</text></g>
+<g><title>Chapter 12: Computing OT (coming soon)</title><rect x="621.0" y="226" width="246" height="44" rx="4" fill="#FCF8EF" stroke="#E6DDC8" stroke-width="1.2" stroke-dasharray="0"></rect><text x="635.0" y="253.0" class="bm-num" fill="#857C69">12</text><text x="667.0" y="253.5" class="bm-title" fill="#4A4537">Computing OT</text></g>
+<g><title>Chapter 13: Kernels and MMD (coming soon)</title><rect x="621.0" y="296" width="246" height="44" rx="4" fill="#FCF8EF" stroke="#E6DDC8" stroke-width="1.2" stroke-dasharray="0"></rect><text x="635.0" y="323.0" class="bm-num" fill="#857C69">13</text><text x="667.0" y="323.5" class="bm-title" fill="#4A4537">Kernels and MMD</text></g>
+<a href="02-riemannian-basics.html" class="bm-link"><title>Read chapter 14: Riemannian basics</title><rect x="621.0" y="366" width="246" height="44" rx="4" fill="#1A3685" stroke="#1A3685" stroke-width="1.6"></rect><text x="635.0" y="393.0" class="bm-num" fill="#E5B94E">14</text><text x="667.0" y="393.5" class="bm-title" fill="#FCF8EF">Riemannian basics</text></a>
+<a href="03-fisher-natural-gradient.html" class="bm-link"><title>Read chapter 15: Fisher and natural gradient</title><rect x="621.0" y="436" width="246" height="44" rx="4" fill="#1A3685" stroke="#1A3685" stroke-width="1.6"></rect><text x="635.0" y="463.0" class="bm-num" fill="#E5B94E">15</text><text x="667.0" y="463.5" class="bm-title" fill="#FCF8EF">Fisher and natural gradient</text></a>
+<g><title>Chapter 16: Wasserstein gradient flows (coming soon)</title><rect x="621.0" y="506" width="246" height="44" rx="4" fill="#FCF8EF" stroke="#4A4537" stroke-width="1.6"></rect><text x="635.0" y="533.0" class="bm-num" fill="#857C69">16</text><text x="667.0" y="533.5" class="bm-title" fill="#1C1A14">Wasserstein gradient flows</text></g>
+<g><title>Chapter 17: Estimating divergences (coming soon)</title><rect x="929.0" y="261.0" width="246" height="44" rx="4" fill="#FCF8EF" stroke="#E6DDC8" stroke-width="1.2" stroke-dasharray="0"></rect><text x="943.0" y="288.0" class="bm-num" fill="#857C69">17</text><text x="975.0" y="288.5" class="bm-title" fill="#4A4537">Estimating divergences</text></g>
+<g><title>Chapter 18: Applications (coming soon)</title><rect x="929.0" y="331.0" width="246" height="44" rx="4" fill="#FCF8EF" stroke="#E6DDC8" stroke-width="1.2" stroke-dasharray="0"></rect><text x="943.0" y="358.0" class="bm-num" fill="#857C69">18</text><text x="975.0" y="358.5" class="bm-title" fill="#4A4537">Applications</text></g>
+<line x1="5.0" x2="39.0" y1="591" y2="591" stroke="#3E7C6B" stroke-width="2.6" marker-end="url(#bm-g)"></line>
+<text x="51.0" y="596" class="bm-legend"><tspan font-weight="500" fill="#3E7C6B">KL → Fisher</tspan><tspan fill="#4A4537">: Fisher information is KL zoomed in</tspan></text>
+<line x1="5.0" x2="39.0" y1="617" y2="617" stroke="#C0583A" stroke-width="2.6" marker-end="url(#bm-r)"></line>
+<text x="51.0" y="622" class="bm-legend"><tspan font-weight="500" fill="#C0583A">Jensen–Shannon → Wasserstein</tspan><tspan fill="#4A4537">: what to use when distributions don’t overlap</tspan></text>
+<line x1="5.0" x2="39.0" y1="643" y2="643" stroke="#7A4E8C" stroke-width="2.6" marker-end="url(#bm-p)"></line>
+<text x="51.0" y="648" class="bm-legend"><tspan font-weight="500" fill="#7A4E8C">Wasserstein → gradient flows</tspan><tspan fill="#4A4537">: descent on the space of distributions</tspan></text>
+<rect x="661.0" y="579" width="30" height="18" rx="3" fill="#1A3685"></rect>
+<text x="701.0" y="593" class="bm-legend" fill="#4A4537">available: click to read</text>
+<rect x="661.0" y="605" width="30" height="18" rx="3" fill="#FCF8EF" stroke="#E6DDC8" stroke-width="1.2"></rect>
+<text x="701.0" y="619" class="bm-legend" fill="#4A4537">coming soon</text>
+<rect x="5.0" y="696" width="1170.0" height="40" rx="4" fill="#E5B94E" fill-opacity="0.22" stroke="#E5B94E" stroke-width="1.2"></rect>
+<text x="19.0" y="721" class="bm-num" fill="#857C69">A</text>
+<text x="51.0" y="721.5" class="bm-title" fill="#1C1A14">Appendix · Measure theory, the base under everything</text>
+</svg>
+</div>
+
+<section id="part-i-foundations" class="level2">
+<h2 class="anchored" data-anchor-id="part-i-foundations">Part I · Foundations</h2>
 <ol type="1">
-<li><strong>What is a divergence?</strong> Comparing distributions, and what a “distance” should and should not do. → <a href="../book/01-what-is-a-divergence.html">Chapter 1</a></li>
-<li><strong>Entropy and information.</strong> Shannon entropy, cross-entropy, mutual information <span class="citation" data-cites="shannon1948mathematical">(<a href="#ref-shannon1948mathematical" role="doc-biblioref">Shannon 1948</a>)</span>.</li>
-<li><strong>Kullback–Leibler divergence.</strong> Definition, asymmetry, forward vs.&nbsp;reverse KL, and maximum likelihood <span class="citation" data-cites="kullback1951information">(<a href="#ref-kullback1951information" role="doc-biblioref">Kullback and Leibler 1951</a>)</span>.</li>
-<li><strong>The f-divergence family.</strong> Jensen–Shannon, total variation, Hellinger, χ² <span class="citation" data-cites="csiszar1967information">(<a href="#ref-csiszar1967information" role="doc-biblioref">Csiszár 1967</a>)</span>.</li>
-<li><strong>Divergences in learning.</strong> Variational inference, GANs and f-GANs, distillation.</li>
-</ol>
-<div class="no-row-height column-margin column-container"><div id="ref-shannon1948mathematical" class="csl-entry" role="listitem">
-Shannon, Claude E. 1948. <span>“A Mathematical Theory of Communication.”</span> <em>Bell System Technical Journal</em> 27 (3): 379–423.
-</div><div id="ref-kullback1951information" class="csl-entry" role="listitem">
-Kullback, Solomon, and Richard A. Leibler. 1951. <span>“On Information and Sufficiency.”</span> <em>The Annals of Mathematical Statistics</em> 22 (1): 79–86.
-</div><div id="ref-csiszar1967information" class="csl-entry" role="listitem">
-Csiszár, Imre. 1967. <span>“Information-Type Measures of Difference of Probability Distributions and Indirect Observations.”</span> <em>Studia Scientiarum Mathematicarum Hungarica</em> 2: 299–318.
-</div></div></section>
-<section id="part-ii-geometry" class="level2">
-<h2 class="anchored" data-anchor-id="part-ii-geometry">Part II · Geometry</h2>
-<ol start="6" type="1">
-<li><strong>Riemannian basics.</strong> Manifolds, tangent spaces, the Riemannian gradient, and distributions as a manifold. → <a href="../book/02-riemannian-basics.html">Chapter</a></li>
-<li><strong>Fisher information and natural gradient.</strong> KL zoomed in, the Fisher metric, and natural gradient descent. → <a href="../book/03-fisher-natural-gradient.html">Draft</a></li>
+<li>What is a probability distribution? A dice example, then distributions from text, image and survey data.</li>
+<li>Measuring difference. Metrics vs divergences, the triangle inequality, and their uses in machine learning.</li>
 </ol>
 </section>
-<section id="part-iii-transport" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="part-iii-transport">Part III · Transport</h2>
-<ol start="8" type="1">
-<li><strong>Monge and Kantorovich.</strong> Moving mass at minimum cost.</li>
-<li><strong>Wasserstein distances.</strong> Geometry on the space of distributions, and why it helps when supports don’t overlap.</li>
-<li><strong>Computational optimal transport.</strong> Entropic regularisation and Sinkhorn <span class="citation" data-cites="cuturi2013sinkhorn">(<a href="#ref-cuturi2013sinkhorn" role="doc-biblioref">Cuturi 2013</a>)</span>.</li>
-<li><strong>Gradient flows.</strong> The JKO scheme and diffusion as a flow in Wasserstein space <span class="citation" data-cites="jordan1998variational">(<a href="#ref-jordan1998variational" role="doc-biblioref">Jordan et al. 1998</a>)</span>.</li>
-<li><strong>Transport in learning.</strong> Wasserstein GANs <span class="citation" data-cites="arjovsky2017wasserstein">(<a href="#ref-arjovsky2017wasserstein" role="doc-biblioref">Arjovsky et al. 2017</a>)</span>, flow matching and diffusion models.</li>
+<section id="part-ii-information" class="level2">
+<h2 class="anchored" data-anchor-id="part-ii-information">Part II · Information</h2>
+<ol start="3" type="1">
+<li>Shannon entropy</li>
+<li>Information and surprise</li>
+<li>KL divergence</li>
+<li>Cross-entropy and maximum likelihood. Why minimising KL is the same as minimising the cross-entropy loss.</li>
+<li>Jensen–Shannon divergence</li>
+<li>f-divergences. KL, Jensen–Shannon, total variation, Hellinger and χ² from one formula.</li>
+<li>Mutual information. KL applied to dependence between variables, with feature selection and InfoNCE.</li>
 </ol>
+</section>
+<section id="part-iii-transport-and-geometry" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="part-iii-transport-and-geometry">Part III · Transport and geometry</h2>
+<ol start="10" type="1">
+<li>Optimal transport foundations</li>
+<li>Wasserstein distance</li>
+<li>Computing optimal transport. Sinkhorn’s algorithm and sliced Wasserstein.</li>
+<li>Kernel distances and MMD</li>
+<li><a href="../book/02-riemannian-basics.html">Riemannian basics</a></li>
+<li><a href="../book/03-fisher-natural-gradient.html">Fisher information and natural gradient</a> (draft)</li>
+<li>Wasserstein gradient flows. Gradient flows on the space of distributions, the core of <span class="citation" data-cites="figalli2021invitation">Figalli and Glaudo (<a href="#ref-figalli2021invitation" role="doc-biblioref">2021</a>)</span>.</li>
+</ol>
+<div class="no-row-height column-margin column-container"><div id="ref-figalli2021invitation" class="csl-entry" role="listitem">
+Figalli, Alessio, and Federico Glaudo. 2021. <em>An Invitation to Optimal Transport, Wasserstein Distances, and Gradient Flows</em>. EMS Textbooks in Mathematics. EMS Press.
+</div></div></section>
+<section id="part-iv-practice" class="level2">
+<h2 class="anchored" data-anchor-id="part-iv-practice">Part IV · Practice</h2>
+<ol start="17" type="1">
+<li>Estimating divergences from data. Histogram, kernel and nearest-neighbour estimators, and their pitfalls.</li>
+<li>Applications. GANs, drift detection, fairness and evaluation.</li>
+</ol>
+</section>
+<section id="appendix" class="level2">
+<h2 class="anchored" data-anchor-id="appendix">Appendix</h2>
+<p>A. Measure theory. Borel sets, pushforwards and absolute continuity (<span class="math inline">P \ll Q</span>).</p>
 
 
-<div class="no-row-height column-margin column-container"><div id="ref-cuturi2013sinkhorn" class="csl-entry" role="listitem">
-Cuturi, Marco. 2013. <span>“Sinkhorn Distances: Lightspeed Computation of Optimal Transport.”</span> <em>Advances in Neural Information Processing Systems</em> 26.
-</div><div id="ref-jordan1998variational" class="csl-entry" role="listitem">
-Jordan, Richard, David Kinderlehrer, and Felix Otto. 1998. <span>“The Variational Formulation of the Fokker–Planck Equation.”</span> <em>SIAM Journal on Mathematical Analysis</em> 29 (1): 1–17.
-</div><div id="ref-arjovsky2017wasserstein" class="csl-entry" role="listitem">
-Arjovsky, Martin, Soumith Chintala, and Léon Bottou. 2017. <span>“Wasserstein Generative Adversarial Networks.”</span> <em>Proceedings of the 34th International Conference on Machine Learning</em>, PMLR, vol. 70: 214–23.
-</div></div>
+
 </section>
 
 </main> <!-- /main -->
@@ -779,7 +831,7 @@ Arjovsky, Martin, Soumith Chintala, and Léon Bottou. 2017. <span>“Wasserstein
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
-<nav class="page-navigation" aria-label="Page">
+<nav class="page-navigation column-page-left" aria-label="Page">
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
@@ -796,7 +848,7 @@ Arjovsky, Martin, Soumith Chintala, and Léon Bottou. 2017. <span>“Wasserstein
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/GregorMilligan/divergencemetric/edit/main/book/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/GregorMilligan/divergencemetric/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions"><ul><li><a href="https://github.com/GregorMilligan/divergencemetric/edit/main/book/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/GregorMilligan/divergencemetric/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>
